@@ -1,0 +1,38 @@
+# Development plan
+
+## Scope
+
+- Installer fork: [KA8SCP/xlxd-debian-installer](https://github.com/KA8SCP/xlxd-debian-installer), derived from N5AMD.
+- Development branch: `development/xlxd-2.7-2.8`. Keep `master` and operational reflectors untouched during development.
+- First candidate: MW0MWZ XLXD 2.7.2 at [f1169095](https://github.com/MW0MWZ/xlxd/commit/f1169095d2b6358179ef953b58876b20b23d1d7f), pinned for repeatability. This is a test target, not a recommendation to deploy an older revision publicly. Review subsequent fixes before deciding the release pin.
+- Second target: 2.8.x, including its changed service privilege and runtime-file handling. Do not assume that a 2.7.x service or dashboard configuration is valid for 2.8.x.
+- Clean Debian 13 x86-64 first; Debian 12 and other architectures require their own validation.
+- Install `dashboard1` only. Optional remote or local AMBE transcoding is a separate test case.
+- Existing-fleet upgrades and migrations are outside this clean-install test project.
+
+## Milestones
+
+| Stage | Work | State |
+| --- | --- | --- |
+| 1 | Clean OS baseline and preliminary cloud firewall | Baseline verified; firewall connectivity pending |
+| 2A | Prepare persistent swap on low-memory VM | Configured, active |
+| 2B | Update Debian packages; verify OS health | Pending |
+| 3 | Install reviewed build and runtime dependencies | Pending |
+| 4 | Fetch and verify pinned XLXD source; record provenance | Pending |
+| 5 | Build with memory-appropriate parallelism | Pending |
+| 6 | Review and install binary, configuration and required data | Pending |
+| 7 | Configure reflector identity, modules and network settings | Pending |
+| 8 | Configure version-specific systemd service; validate startup | Pending |
+| 9 | Deploy dashboard1, Apache/PHP and XML access | Pending |
+| 10 | Validate DNS, firewall, protocol links and two-way audio | Pending |
+| 11 | Verify restart/reboot, persistence and log handling | Pending |
+| 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |
+| 13 | Review documentation, licensing, compatibility and release readiness | Pending |
+
+## Workflow
+
+Preserve evidence at each stage and stop when a check fails. Record exact command results, package versions and source commits. Back up existing files before writes; reject non-clean installations rather than silently overwriting them. Use a separate throwaway VM or snapshot for testing installer reruns, rollbacks and the 2.8.x path.
+
+Never publish passwords, API keys, cloud identifiers, machine identifiers, private IPs, SSH material or unredacted production logs. Record only non-sensitive test observations.
+
+Before release, review later upstream security and stability fixes, reconcile version-specific upstream requirements, obtain licensing clarity, and pass the acceptance checklist. Do not tag a release or merge to master until the maintainer approves.

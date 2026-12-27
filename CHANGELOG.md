@@ -1,0 +1,11 @@
+# Changelog
+
+## Unreleased — development/xlxd-2.7-2.8
+
+### 2026-12-27
+
+- Established the modernization workstream in KA8SCP's fork of the N5AMD Debian installer.
+- Documented the target MW0MWZ XLXD 2.7.2 candidate and separate planned 2.8.x validation; dashboard1 only.
+- Recorded clean XLX153 Debian 13 baseline and successful activation of 2 GiB persistent swap; reboot verification and package upgrades remain pending.
+- Added installation, firewall, compatibility, testing and development documentation.
+- Preserved the original installer and templates. No revised executable installer, production deployment, or release has been approved.

@@ -1,30 +1,32 @@
-# xlxd-debian-installer
-This script simply runs through the official install instructions found [HERE](https://github.com/LX3JL/xlxd). The script will install XLX along with setting up the web dashboard to view real-time activity. After installing this you will have a private or public D-Star, DMR, and YSF XLX Reflector.
+# XLXD Debian installer — modernization project
 
-At the start of 2020 a new version of XLX was released that allows for native C4FM connections. This means it's even simpler to run a multi-mode reflector. XLX now natively supports DMR, D-Star, and C4FM. C4FM and DMR do not require any transcoding hardware (AMBE) to work together. If you plan on using D-Star with any of the other modes, you will need hardware AMBE chips.
+**Development only. Not a released or validated installer.**
 
+This is KA8SCP's fork of [N5AMD's XLXD Debian installer](https://github.com/n5amd/xlxd-debian-installer). The project is adapting the installation workflow to [MW0MWZ/xlxd](https://github.com/MW0MWZ/xlxd), starting with XLXD 2.7.2 on a clean Debian 13 system and subsequently evaluating 2.8.x separately. Dashboard scope is exclusively `dashboard1`.
 
-### To Install:
-1. Have a fresh Debian 10 OR 11 computer ready and up to date.
-2. Have both a FQDN and 3 digit XLX number in mind before beginning.
-3. 
-```sh
-git clone https://github.com/n5amd/xlxd-debian-installer
-cd xlxd-debian-installer
-./xlxd-debian-installer.sh
-```
-## How to find what reflectors are available
-Find a current active reflector dashboard, for example, https://xlx.n5amd.com/index.php?show=reflectors and you will see the gaps in reflector numbers in the list. Those reflector numbers not listed are available. 
+The original installer and templates remain unchanged on this branch. **Do not run the legacy script expecting support for XLXD 2.7 or 2.8.** Merely replacing its source repository URL is not a complete migration.
 
-### To interact with xlxd after installation:
-```sh
-systemctl start|stop|status|restart xlxd
-```
- - Installs to /xlxd
- - Logs are in /var/log/messages and *'systemctl status xlxd'*
- - Main config file is /var/www/xlxd/pgs/config.inc.php
- - Be sure to restart xlxd after each config change *'systemctl restart xlxd'*
+## Development status — 2026-12-27
 
-**For more information, please visit:**
+- XLX153 is the clean-install pilot, separate from the existing production fleet.
+- Step 1: clean Debian 13 baseline verified.
+- Step 2A: 2 GiB persistent swap configured and active; reboot verification pending.
+- Step 2B: operating-system package updates pending.
+- XLXD compilation, installation, dashboard, protocol and restart tests are pending.
 
-https://n5amd.com/digital-radio-how-tos/create-xlx-xrf-d-star-reflector/
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Development plan](docs/DEVELOPMENT.md) | Scope, milestones and release gates |
+| [Installation](docs/INSTALLATION.md) | Reproducible staged installation and current stopping point |
+| [Firewall](docs/FIREWALL.md) | Upstream port reference and exposure policy |
+| [Compatibility](docs/COMPATIBILITY.md) | Version-specific differences and test matrix |
+| [Testing](docs/TESTING.md) | Pilot evidence and acceptance checklist |
+| [Changelog](CHANGELOG.md) | Development history |
+
+## Attribution and legacy workflow
+
+Original installer: N5AMD, based on [LX3JL/xlxd](https://github.com/LX3JL/xlxd). Modern XLXD source: MW0MWZ. The [original README and Debian 10/11 instructions](https://github.com/KA8SCP/xlxd-debian-installer/blob/af97b48cf93d7ae9dcd8d08d226c8308bfb003ae/README.md) remain available in the original commit. The legacy installation is not the recommended workflow for this development project.
+
+No explicit installer license was identified in the original fork root or GitHub license metadata at initialization; clarify licensing with the original author before distributing a revised installer. XLXD's own licensing is separate; retain upstream notices.
