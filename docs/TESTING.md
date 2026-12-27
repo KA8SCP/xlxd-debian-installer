@@ -41,6 +41,7 @@ The summarized results omit instance identifiers, network addresses and other se
 - [ ] Compile and verify version, binary and required runtime libraries
 - [ ] Validate INI configuration and systemd unit without exposing secrets
 - [ ] Verify daemon starts, stops and restarts cleanly; no unexpected failures
+- [ ] Verify local XLXEcho socket binding, peer on Module E, recorded audio playback, restart/reboot and non-Echo modules unaffected
 - [ ] Verify PID/XML files, permissions and dashboard1 data refresh under web user
 - [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override

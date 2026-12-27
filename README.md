@@ -14,6 +14,7 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 2B: operating-system package preparation verified; no upgrades required.
 - Step 3: build dependencies verified; source retrieval is next.
 - Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
+- Planned Step 8B: local XLXEcho/parrot enabled by default on Module E; configurable or disableable.
 - XLXD compilation, installation, dashboard, protocol and restart tests are pending.
 
 ## Documentation
@@ -22,6 +23,7 @@ The original installer and templates remain unchanged on this branch. **Do not r
 | --- | --- |
 | [Development plan](docs/DEVELOPMENT.md) | Scope, milestones and release gates |
 | [Installation](docs/INSTALLATION.md) | Reproducible staged installation and current stopping point |
+| [Echo / Parrot](docs/ECHO.md) | Planned Module E echo peer and service validation |
 | [HTTPS / Certbot](docs/HTTPS.md) | Planned dashboard certificate and renewal workflow |
 | [Firewall](docs/FIREWALL.md) | Upstream port reference and exposure policy |
 | [Compatibility](docs/COMPATIBILITY.md) | Version-specific differences and test matrix |

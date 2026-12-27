@@ -8,6 +8,7 @@
 - Second target: 2.8.x, including its changed service privilege and runtime-file handling. Do not assume that a 2.7.x service or dashboard configuration is valid for 2.8.x.
 - Clean Debian 13 x86-64 first; Debian 12 and other architectures require their own validation.
 - Install `dashboard1` only. Include configurable Let's Encrypt HTTPS using Debian's Certbot Apache plugin; enable it on XLX153. Optional remote or local AMBE transcoding is a separate test case.
+- Include the existing standalone narspt/XLXEcho local peer, enabled by default on Module E for new installs; allow module override or disabling. Preserve existing assignments if a future migration workflow is developed.
 - Existing-fleet upgrades and migrations are outside this clean-install test project.
 
 ## Milestones
@@ -22,7 +23,8 @@
 | 5 | Build with memory-appropriate parallelism | Pending |
 | 6 | Review and install binary, configuration and required data | Pending |
 | 7 | Configure reflector identity, modules and network settings | Pending |
-| 8 | Configure version-specific systemd service; validate startup | Pending |
+| 8A | Configure version-specific systemd service; validate startup | Pending |
+| 8B | Install and validate local XLXEcho parrot peer on Module E | Planned; see [Echo](ECHO.md) |
 | 9A | Deploy dashboard1, Apache/PHP and XML access | Pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Planned; see [HTTPS](HTTPS.md) |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Pending |

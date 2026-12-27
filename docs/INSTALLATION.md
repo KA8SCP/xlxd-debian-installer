@@ -104,6 +104,10 @@ Review the pinned upstream [installation instructions](https://github.com/MW0MWZ
 
 Retrieve MW0MWZ/xlxd at the pinned 2.7.2 commit and verify the checked-out revision. Do not build or install until source provenance and nominal version are confirmed.
 
+## Step 8B — Echo/parrot (planned)
+
+Once the version-specific XLXD network binding and service have been designed and tested, follow the [Echo plan](ECHO.md) for the local XLXEcho peer. Module E is the default for new installs. Review the shared UDP 10002 socket before choosing the reflector's INI listen address at Step 7. Do not add a second public listener for Echo.
+
 ## Step 9B — HTTPS (planned)
 
 After the Apache dashboard1 HTTP virtual host works, follow the [HTTPS plan](HTTPS.md) to obtain a trusted certificate and verify automatic renewal. HTTPS is requested for the XLX153 pilot and will be a configurable installer feature.

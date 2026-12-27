@@ -10,5 +10,6 @@
 - Verified Step 2B: Debian package indexes refreshed; no upgrades required, package checks clean, no failed services, and swap remains active.
 - Verified Step 3: build dependencies installed and versioned; package checks clean, no failed units, swap active.
 - Added planned optional Certbot/Let's Encrypt HTTPS for dashboard1, enabled for the pilot, including renewal and firewall acceptance gates.
+- Added planned standalone XLXEcho echo/parrot support, enabled by default on Module E for fresh installs; documented socket binding and service lifecycle validation.
 - Added installation, firewall, compatibility, testing and development documentation.
 - Preserved the original installer and templates. No revised executable installer, production deployment, or release has been approved.
