@@ -7,7 +7,7 @@
 - First candidate: MW0MWZ XLXD 2.7.2 at [f1169095](https://github.com/MW0MWZ/xlxd/commit/f1169095d2b6358179ef953b58876b20b23d1d7f), pinned for repeatability. This is a test target, not a recommendation to deploy an older revision publicly. Review subsequent fixes before deciding the release pin.
 - Second target: 2.8.x, including its changed service privilege and runtime-file handling. Do not assume that a 2.7.x service or dashboard configuration is valid for 2.8.x.
 - Clean Debian 13 x86-64 first; Debian 12 and other architectures require their own validation.
-- Install `dashboard1` only. Optional remote or local AMBE transcoding is a separate test case.
+- Install `dashboard1` only. Include configurable Let's Encrypt HTTPS using Debian's Certbot Apache plugin; enable it on XLX153. Optional remote or local AMBE transcoding is a separate test case.
 - Existing-fleet upgrades and migrations are outside this clean-install test project.
 
 ## Milestones
@@ -17,13 +17,14 @@
 | 1 | Clean OS baseline and preliminary cloud firewall | Baseline verified; firewall connectivity pending |
 | 2A | Prepare persistent swap on low-memory VM | Configured, active |
 | 2B | Update Debian packages; verify OS health | Verified; no upgrades required |
-| 3 | Install reviewed build and runtime dependencies | Pending |
+| 3 | Install reviewed reflector build dependencies | Verified |
 | 4 | Fetch and verify pinned XLXD source; record provenance | Pending |
 | 5 | Build with memory-appropriate parallelism | Pending |
 | 6 | Review and install binary, configuration and required data | Pending |
 | 7 | Configure reflector identity, modules and network settings | Pending |
 | 8 | Configure version-specific systemd service; validate startup | Pending |
-| 9 | Deploy dashboard1, Apache/PHP and XML access | Pending |
+| 9A | Deploy dashboard1, Apache/PHP and XML access | Pending |
+| 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Planned; see [HTTPS](HTTPS.md) |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Pending |
 | 11 | Verify restart/reboot, persistence and log handling | Pending |
 | 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |

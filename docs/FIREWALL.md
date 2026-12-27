@@ -7,8 +7,8 @@ The following is the upstream inbound port inventory, not a mandate to expose ev
 | Port | Transport | Function | Recommended exposure |
 | --- | --- | --- | --- |
 | 22 | TCP | SSH | Trusted administrator source addresses only |
-| 80 | TCP | Dashboard HTTP | Public if intended |
-| 443 | TCP | Dashboard HTTPS | If TLS configured |
+| 80 | TCP | Dashboard HTTP / ACME HTTP-01 | Public if intended; required inbound for planned HTTP-01, including renewals |
+| 443 | TCP | Dashboard HTTPS | Required for HTTPS-enabled dashboard |
 | 8080 | TCP | RepNet | Optional; only if enabled and needed |
 | 10001 | UDP | JSON monitor feed | Closed by default; restrict to authorized monitor/VPN if enabled |
 | 10002 | UDP | XLX interlink | As required by peering policy |
@@ -26,6 +26,8 @@ The following is the upstream inbound port inventory, not a mandate to expose ev
 | 21110 | UDP | Yaesu IMRS | Only if needed |
 
 The bundled dashboard reads XML, not the UDP JSON feed. The JSON feed is off by default; for an authorized remote monitor, review the upstream authentication guidance and use a VPN/tunnel because its key and data travel in plaintext. Local monitor and transcoder traffic need no public ingress. Do not assume NXDN/P25 peer-specific ports are universal inbound requirements; check the actual upstream revision and peering configuration.
+
+For Certbot HTTP-01, retain public inbound TCP 80 and allow outbound TCP 443 for ACME; public TCP 443 serves HTTPS. Verify public A/AAAA records before requesting a certificate. See [HTTPS](HTTPS.md).
 
 ## XLX153 pilot
 

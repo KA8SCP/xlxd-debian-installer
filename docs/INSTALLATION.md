@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A and 2B have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B and 3 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -96,9 +96,17 @@ On the clean pilot, review available package upgrades, then update in a controll
 
 Review the upgrade prompt and any restart request. Do not automatically reboot; coordinate a reboot if needed and repeat the baseline checks, including swap. On 2026-12-27, all configured package indexes refreshed successfully. There were zero upgrades, installs, removals or held-back upgrades; package checks returned without errors, no reboot-required flag was present, and no failed units were listed. Swap remained active. Reboot persistence is still pending.
 
-## Step 3 — Build prerequisites (next; pending)
+## Step 3 — Build prerequisites (verified)
 
-Review the pinned upstream [installation instructions](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/README.md#installation) and [reflector makefile](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/src/makefile). The reflector makefile uses g++, C++11 and pthreads without a separate third-party link-library flag. Begin with git, ca-certificates and build-essential; defer Apache/PHP and optional AMBEd-specific dependencies until their respective stages. Review the APT transaction before installing and record installed versions. No build has yet been attempted.
+Review the pinned upstream [installation instructions](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/README.md#installation) and [reflector makefile](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/src/makefile). The reflector makefile uses g++, C++11 and pthreads without a separate third-party link-library flag. Begin with git, ca-certificates and build-essential; defer Apache/PHP and optional AMBEd-specific dependencies until their respective stages. Review the APT transaction before installing and record installed versions. The pilot installed git, ca-certificates and build-essential after reviewing the APT transaction. Verified GCC/G++ 14.2.0, Git 2.47.3 and GNU Make 4.4.1; package checks were clean and no failed systemd units were present. See [Testing](TESTING.md) for exact package versions. No build has yet been attempted.
+
+## Step 4 — Source retrieval (next; pending)
+
+Retrieve MW0MWZ/xlxd at the pinned 2.7.2 commit and verify the checked-out revision. Do not build or install until source provenance and nominal version are confirmed.
+
+## Step 9B — HTTPS (planned)
+
+After the Apache dashboard1 HTTP virtual host works, follow the [HTTPS plan](HTTPS.md) to obtain a trusted certificate and verify automatic renewal. HTTPS is requested for the XLX153 pilot and will be a configurable installer feature.
 
 ## Later stages
 

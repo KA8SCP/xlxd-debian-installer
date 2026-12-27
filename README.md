@@ -12,7 +12,8 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 1: clean Debian 13 baseline verified.
 - Step 2A: 2 GiB persistent swap configured and active; reboot verification pending.
 - Step 2B: operating-system package preparation verified; no upgrades required.
-- Step 3: build dependencies pending.
+- Step 3: build dependencies verified; source retrieval is next.
+- Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
 - XLXD compilation, installation, dashboard, protocol and restart tests are pending.
 
 ## Documentation
@@ -21,6 +22,7 @@ The original installer and templates remain unchanged on this branch. **Do not r
 | --- | --- |
 | [Development plan](docs/DEVELOPMENT.md) | Scope, milestones and release gates |
 | [Installation](docs/INSTALLATION.md) | Reproducible staged installation and current stopping point |
+| [HTTPS / Certbot](docs/HTTPS.md) | Planned dashboard certificate and renewal workflow |
 | [Firewall](docs/FIREWALL.md) | Upstream port reference and exposure policy |
 | [Compatibility](docs/COMPATIBILITY.md) | Version-specific differences and test matrix |
 | [Testing](docs/TESTING.md) | Pilot evidence and acceptance checklist |

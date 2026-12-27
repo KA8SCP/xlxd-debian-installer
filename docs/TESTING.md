@@ -21,9 +21,12 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 2B | All package indexes refreshed; 0 upgraded, 0 installed, 0 removed, 0 not upgraded |
 | Post-update health | Package checks clean; no reboot-required flag; no failed systemd units |
 | Post-update resources | 650 MiB available RAM, 2 GiB swap active and unused, 35 GB disk available |
+| Step 3 | git 1:2.47.3-0+deb13u1; ca-certificates 20250419+deb13u1; build-essential 12.12; gcc and g++ 4:14.2.0-1; libc6-dev:amd64 2.41-12+deb13u6; make 4.4.1-2 |
+| Tool versions | Git 2.47.3; GCC and G++ 14.2.0 (Debian 14.2.0-19); GNU Make 4.4.1 |
+| Post-dependencies | Package checks clean; no failed units; 667 MiB available RAM; 2 GiB swap active (256 KiB used); 34 GB disk available |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 2B complete; Step 3 and reboot persistence pending.** No XLXD build, daemon, protocol, dashboard or audio test has occurred on this fresh instance.
+**Current stopping point: Step 3 complete; Step 4 and reboot persistence pending.** No XLXD build, daemon, protocol, dashboard or audio test has occurred on this fresh instance.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -33,11 +36,13 @@ The summarized results omit instance identifiers, network addresses and other se
 - [x] Configure and activate swap
 - [x] Complete package updates and verify OS health
 - [ ] Verify swap persistence following reboot
-- [ ] Record exact upstream revision and dependencies
+- [x] Install and record reflector build dependencies
+- [ ] Verify and record checked-out upstream revision
 - [ ] Compile and verify version, binary and required runtime libraries
 - [ ] Validate INI configuration and systemd unit without exposing secrets
 - [ ] Verify daemon starts, stops and restarts cleanly; no unexpected failures
 - [ ] Verify PID/XML files, permissions and dashboard1 data refresh under web user
+- [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override
 - [ ] Verify each enabled protocol using an actual remote link and bidirectional audio test
 - [ ] Validate peering and optional AMBE transcoding separately, as applicable
