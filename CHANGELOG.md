@@ -16,6 +16,7 @@
 - Verified Step 6: upstream install target completed; installed binary checksum and five config files match the source, INI is mode 0600, and XLXD remains stopped.
 - Verified Step 5: XLXD compiled successfully using one build job; binary format, SHA-256 and shared-library resolution recorded, no warnings reported by the log scan or tracked source changes.
 - Verified Step 3: build dependencies installed and versioned; package checks clean, no failed units, swap active.
+- Deferred live Echo playback at operator request; prioritized dashboard1/CallingHome and directory propagation after hotspot host-record/DNS address discrepancy.
 - Added planned optional Certbot/Let's Encrypt HTTPS for dashboard1, enabled for the pilot, including renewal and firewall acceptance gates.
 - Verified Step 8B.2: native dynamic-user XLXEcho service and separate loopback binding; live Module E interlink confirmed in XML/logs; both services active/enabled, no failed units. Playback and restart tests pending.
 - Added planned standalone XLXEcho echo/parrot support, enabled by default on Module E for fresh installs; documented socket binding and service lifecycle validation.

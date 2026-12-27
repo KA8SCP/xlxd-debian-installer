@@ -169,9 +169,17 @@ The pilot cloned narspt/XLXEcho to `/usr/local/src/XLXEcho`, verified commit `8a
 
 Step 8A.1R was verified at runtime; retain the permission safety gate before Echo activation. Follow the [Echo plan](ECHO.md) for the local peer, and confirm the interface-specific XLXD socket leaves loopback UDP 10002 available. Proposed service retains XLX839 lifecycle dependencies, but uses a dedicated dynamic unprivileged service user and systemd journal because the pinned program needs neither root nor write access to files. Test that adaptation; do not silently add a peer to an existing interlink configuration. Start Echo locally and verify the socket before adding `ECHO 127.0.0.1 E`. Wait for live interlink reload and verify peer/Module E in logs and report before enabling at boot. On XLX153 the adapted unit started successfully with a non-root dynamic UID; the two UDP 10002 listeners coexisted. The interlink file was backed up and the ECHO entry appended; gatekeeper picked it up without restarting XLXD. The connect/ack, peer and client entries for E were observed in logs and XML. Both services were enabled and active and no failed units were listed. See [ECHO.md](ECHO.md) for the tested unit.
 
-## Step 8B.3 — D-Star Echo playback (next; pending)
+## Step 8B.3 — D-Star Echo playback (deferred)
 
 Use an authorized remote test client with correct public DNS and restricted test firewall access. Connect to XLX153 Module E, transmit a brief identified test message, unkey, and listen for the returned audio. Confirm playback by operator report and review timestamped XLXD logs for the test. Peer connection alone is not proof of playback. Restart/reboot and other protocol tests are separate.
+
+## Step 9A — dashboard1 HTTP (next; pending)
+
+Install Apache, PHP with the Apache module/CLI and cURL support, and curl for local HTTP checks. Deploy only the pinned `dashboard1` tree into `/var/www/xlxd`, root-owned, with read-only web access. Add a matching ServerName virtual host, disable directory listing and deny web access to the bundled legacy `log` directory (its PHP page has a hard-coded password and reads host logs). Do not grant Apache access to system logs. Check configuration syntax, PHP syntax, local web access, XML/PID read access and dashboard version/peer data. Keep CallingHome disabled until the local dashboard and public DNS are verified.
+
+## Step 9A.2 — CallingHome (planned priority)
+
+The hotspot's four XLX153 alias records contained an address differing from the hostname's DNS result. Operator deferred Echo playback until dashboard registration and address propagation. Confirm the new public IP externally, configure dashboard1 CallingHome with blank `OverrideIPAddress` (server-side autodetection), correct dashboard URL, country and comment. Never publish the private interface address as the public reflector address. Keep hash and last-sync state in a dedicated non-web-accessible directory, protect the hash, and never expose it in logs or GitHub. The pinned index.php triggers CallingHome on dashboard requests, subject to PushDelay (600 seconds by default), so arrange a periodic local trigger and verify successful registration independently of the timestamp. Check directory results, then hotspot/vendor refresh; independent lists may not update immediately. Verify existing hash ownership/registration behavior if the prior installation's identity was lost. The supplied upstream endpoint uses HTTP; review transport and avoid undocumented endpoint substitutions. If HTTPS is subsequently enabled, update the advertised URL.
 
 ## Step 9B — HTTPS (planned)
 

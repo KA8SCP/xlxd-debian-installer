@@ -46,9 +46,11 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Echo runtime | XLXD on local interface:10002/UDP and Echo on 127.0.0.1:10002/UDP; backed up interlink, appended ECHO 127.0.0.1 E; live reload without XLXD restart; XML/logs confirm connect/ack, peer and client on Module E |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback and restart/reboot persistence pending.** Both services are active and enabled. External protocol connections, dashboard and audio tests remain pending.
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard/CallingHome prioritized, restart/reboot persistence pending.** Both services are active and enabled. External protocol connections, dashboard and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
+
+On 2026-12-27, a connection attempt from the operator's Alpine-based hotspot failed. Read-only checks found DCS153, XLX153, REF153 and XRF153 host records all pointed to a different IPv4 address from hostname DNS. The new instance's public IP is still to be independently confirmed. The operator chose to prioritize dashboard1 and CallingHome registration before retrying Echo playback. No hotspot host files were changed; the discrepancy is evidence of a likely connection issue, not yet a verified root cause.
 
 ## Existing fleet reference (not a pilot test)
 
