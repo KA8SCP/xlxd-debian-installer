@@ -26,9 +26,12 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Post-dependencies | Package checks clean; no failed units; 667 MiB available RAM; 2 GiB swap active (256 KiB used); 34 GB disk available |
 | Step 4 | MW0MWZ/xlxd origin verified; exact commit f1169095d2b6358179ef953b58876b20b23d1d7f checked out in detached HEAD; source version 2.7.2 |
 | Source inspection | Required src, config, scripts, dashboard1 directories and makefile, INI and service files present; clean working tree; checkout 9.6 MiB as reported by du -sh |
+| Step 5 | Single-job build completed; 1.9 MiB executable, ELF64 x86-64 PIE, all shared libraries resolved; compiler warning/error scan empty; tracked source unchanged |
+| Build SHA-256 | `d5af7db44679469c4c88850ce3d1767111388534ad0dcc1a3f169ea5f25ecd50` (pilot artifact only) |
+| Post-build resources | 607 MiB available RAM; 2 GiB swap active, 256 KiB used; 34 GB disk available |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 4 complete; Step 5 and reboot persistence pending.** No XLXD build, daemon, protocol, dashboard or audio test has occurred on this fresh instance.
+**Current stopping point: Step 5 complete; Step 6 and reboot persistence pending.** XLXD is compiled, not installed or started. No daemon, protocol, dashboard or audio test has occurred on this fresh instance.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -40,7 +43,7 @@ The summarized results omit instance identifiers, network addresses and other se
 - [ ] Verify swap persistence following reboot
 - [x] Install and record reflector build dependencies
 - [x] Verify and record checked-out upstream revision
-- [ ] Compile and verify version, binary and required runtime libraries
+- [x] Compile and verify source version, binary format and required runtime libraries
 - [ ] Validate INI configuration and systemd unit without exposing secrets
 - [ ] Verify daemon starts, stops and restarts cleanly; no unexpected failures
 - [ ] Verify local XLXEcho socket binding, peer on Module E, recorded audio playback, restart/reboot and non-Echo modules unaffected

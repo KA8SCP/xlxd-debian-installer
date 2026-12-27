@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B, 3 and 4 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3, 4 and 5 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -127,9 +127,13 @@ Reproduce on a fresh system after ensuring the destination does not already exis
 )
 ```
 
-## Step 5 — Compile reflector (next; pending)
+## Step 5 — Compile reflector (verified)
 
-For the low-memory pilot, use a single build job (`make -j1` in `src`) and capture complete output with pipefail. Confirm the exact commit and clean source before starting. Verify the resulting binary and shared-library resolution without starting it. Do not run `make install` until the build results are reviewed.
+For the low-memory pilot, use a single build job (`make -j1` in `src`) and capture complete output with pipefail. Confirm the exact commit and clean source before starting. Verify the resulting binary and shared-library resolution without starting it. The pilot successfully built with the proposed single-job command on Debian 13.8; no compiler warnings were reported by the log scan, no tracked source changes were found, and all shared libraries resolved. The resulting 1.9 MiB ELF64 x86-64 PIE binary checksum was recorded in [Testing](TESTING.md). The daemon has not been executed.
+
+## Step 6 — Install binary and default files (next; pending)
+
+The pinned upstream `src/makefile` install target copies the binary and default blacklist, whitelist, interlink, terminal and INI files to `/xlxd`. Only run it after confirming the exact reviewed commit and binary checksum and verifying that `/xlxd` does not exist on the clean pilot. Protect the INI with mode 0600. Compare installed files with their sources, and do not install/enable/start the systemd unit yet. The source uses remote DMR, YSF and NXDN ID databases by default; no manual local ID database downloads are needed for this build layout. Runtime retrieval must still be tested. The bundled defaults identify XLX999 and use a wildcard listen address; do not start before configuring the correct identity and the Echo-compatible network binding at Step 7.
 
 ## Step 8B — Echo/parrot (planned)
 

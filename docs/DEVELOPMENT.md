@@ -20,7 +20,7 @@
 | 2B | Update Debian packages; verify OS health | Verified; no upgrades required |
 | 3 | Install reviewed reflector build dependencies | Verified |
 | 4 | Fetch and verify pinned XLXD source; record provenance | Verified |
-| 5 | Build with memory-appropriate parallelism | Pending |
+| 5 | Build with memory-appropriate parallelism | Verified |
 | 6 | Review and install binary, configuration and required data | Pending |
 | 7 | Configure reflector identity, modules and network settings | Pending |
 | 8A | Configure version-specific systemd service; validate startup | Pending |

@@ -13,10 +13,11 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 2A: 2 GiB persistent swap configured and active; reboot verification pending.
 - Step 2B: operating-system package preparation verified; no upgrades required.
 - Step 3: build dependencies verified.
-- Step 4: exact MW0MWZ XLXD 2.7.2 revision checked out and verified; compilation is next.
+- Step 4: exact MW0MWZ XLXD 2.7.2 revision checked out and verified.
+- Step 5: build succeeded with GCC 14.2.0; ELF64 PIE binary and runtime library resolution verified.
 - Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
 - Planned Step 8B: local XLXEcho/parrot enabled by default on Module E; configurable or disableable.
-- XLXD compilation, installation, dashboard, protocol and restart tests are pending.
+- XLXD installation, dashboard, protocol and restart tests are pending.
 
 ## Documentation
 
