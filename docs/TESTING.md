@@ -33,9 +33,11 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Installed permissions | xlxd executable mode 0755; INI mode 0600; other four configs mode 0644; root-owned |
 | Installed defaults | XLX999; wildcard binding; loopback transcoder endpoint; JSON disabled; 26 modules; DMR/YSF/NXDN remote ID retrieval enabled |
 | Post-install state | No XLXD process running; /xlxd 1.9 MiB as reported by du -sh; 34 GB free disk |
+| Step 7 | Pristine INI backed up; only callsign and listen address changed. Callsign XLX153; route-selected assigned non-loopback interface IPv4; JSON disabled, local transcoder endpoint unchanged; mode 0600 root-owned |
+| Post-configuration | No active interlink entries; no XLXD process; runtime socket validation pending |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 6 complete; Step 7 and reboot persistence pending.** XLXD is compiled and installed but has not started. No daemon, protocol, dashboard or audio test has occurred on this fresh instance.
+**Current stopping point: Step 7 complete; Step 8A and reboot persistence pending.** XLXD is compiled, installed and configured but has not started. No daemon, protocol, dashboard or audio test has occurred on this fresh instance.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -53,7 +55,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Verify and record checked-out upstream revision
 - [x] Compile and verify source version, binary format and required runtime libraries
 - [x] Install and verify binary and pristine configuration files
-- [ ] Validate INI configuration and systemd unit without exposing secrets
+- [x] Verify INI configuration changes and permissions
+- [ ] Validate native systemd unit without exposing secrets
 - [ ] Verify daemon starts, stops and restarts cleanly; no unexpected failures
 - [ ] Verify local XLXEcho socket binding, peer on Module E, recorded audio playback, restart/reboot and non-Echo modules unaffected
 - [ ] Verify PID/XML files, permissions and dashboard1 data refresh under web user

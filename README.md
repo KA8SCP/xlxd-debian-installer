@@ -16,9 +16,10 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 4: exact MW0MWZ XLXD 2.7.2 revision checked out and verified.
 - Step 5: build succeeded with GCC 14.2.0; ELF64 PIE binary and runtime library resolution verified.
 - Step 6: binary and all five default configuration files installed and verified; daemon remains stopped.
+- Step 7: XLX153 callsign and assigned interface IPv4 configured; JSON remains disabled.
 - Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
 - Planned Step 8B: local XLXEcho/parrot enabled by default on Module E; configurable or disableable.
-- Reflector configuration, service startup, dashboard, protocol and restart tests are pending.
+- Service startup, dashboard, protocol and restart tests are pending.
 
 ## Documentation
 

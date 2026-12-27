@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B, 3, 4, 5 and 6 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6 and 7 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -137,9 +137,15 @@ The pinned upstream `src/makefile` install target copies the binary and default 
 
 On the pilot, the upstream install target executed successfully after checking its preview. All six files were verified against their source; the binary checksum matched the build, the INI is root-owned mode 0600, and the four other configuration files are root-owned mode 0644. No XLXD process was running.
 
-## Step 7 — Reflector identity and network binding (next; pending)
+## Step 7 — Reflector identity and network binding (verified configuration)
 
 Back up the pristine INI. Set `CALLSIGN` to the intended unique reflector identifier. For the default local Echo feature, select the actual assigned non-loopback IPv4 address on the intended interface, rather than the wildcard or external NAT address; verify the address locally before editing. Keep the JSON feed disabled and leave the local transcoder endpoint as provided unless a transcoder is explicitly configured. Preserve other template settings for now. Add the Echo interlink at its installation stage after service/network requirements are validated. Check the resulting diff and root-only INI permissions; do not start XLXD until the service stage. Verify the chosen binding and address persistence after reboot.
+
+On the pilot the route-selected IPv4 was verified as assigned to the local interface, the original INI was backed up, and the only changes were `CALLSIGN=XLX153` and the interface-specific `LISTEN_IP`. The file remains root-owned mode 0600; JSON remains disabled, transcoder endpoint remains loopback and no active interlink entries exist. No XLXD process was running. Actual address omitted from public documentation.
+
+## Step 8A — Native systemd service (next; pending)
+
+Review the pinned upstream unit at `scripts/xlxd.service`. It uses `Type=forking`, `PIDFile=/var/log/xlxd.pid`, `ExecStart=/xlxd/xlxd /xlxd/xlxd.ini`, root service identity, and `Restart=on-abnormal`; ensure the configured PID path matches. Install the unit only after checking for existing units and stale PID files. Verify with systemd-analyze, reload and start under controlled test-only network exposure, then check actual MainPID, PID file, UDP listeners, XML report and logs. Enable only after initial verification. A running process is not proof of working network/protocol connections. Review newer upstream fixes before making this pinned test version publicly available.
 
 ## Step 8B — Echo/parrot (planned)
 
