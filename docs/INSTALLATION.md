@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B, 3, 4 and 5 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3, 4, 5 and 6 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -131,9 +131,15 @@ Reproduce on a fresh system after ensuring the destination does not already exis
 
 For the low-memory pilot, use a single build job (`make -j1` in `src`) and capture complete output with pipefail. Confirm the exact commit and clean source before starting. Verify the resulting binary and shared-library resolution without starting it. The pilot successfully built with the proposed single-job command on Debian 13.8; no compiler warnings were reported by the log scan, no tracked source changes were found, and all shared libraries resolved. The resulting 1.9 MiB ELF64 x86-64 PIE binary checksum was recorded in [Testing](TESTING.md). The daemon has not been executed.
 
-## Step 6 — Install binary and default files (next; pending)
+## Step 6 — Install binary and default files (verified)
 
 The pinned upstream `src/makefile` install target copies the binary and default blacklist, whitelist, interlink, terminal and INI files to `/xlxd`. Only run it after confirming the exact reviewed commit and binary checksum and verifying that `/xlxd` does not exist on the clean pilot. Protect the INI with mode 0600. Compare installed files with their sources, and do not install/enable/start the systemd unit yet. The source uses remote DMR, YSF and NXDN ID databases by default; no manual local ID database downloads are needed for this build layout. Runtime retrieval must still be tested. The bundled defaults identify XLX999 and use a wildcard listen address; do not start before configuring the correct identity and the Echo-compatible network binding at Step 7.
+
+On the pilot, the upstream install target executed successfully after checking its preview. All six files were verified against their source; the binary checksum matched the build, the INI is root-owned mode 0600, and the four other configuration files are root-owned mode 0644. No XLXD process was running.
+
+## Step 7 — Reflector identity and network binding (next; pending)
+
+Back up the pristine INI. Set `CALLSIGN` to the intended unique reflector identifier. For the default local Echo feature, select the actual assigned non-loopback IPv4 address on the intended interface, rather than the wildcard or external NAT address; verify the address locally before editing. Keep the JSON feed disabled and leave the local transcoder endpoint as provided unless a transcoder is explicitly configured. Preserve other template settings for now. Add the Echo interlink at its installation stage after service/network requirements are validated. Check the resulting diff and root-only INI permissions; do not start XLXD until the service stage. Verify the chosen binding and address persistence after reboot.
 
 ## Step 8B — Echo/parrot (planned)
 

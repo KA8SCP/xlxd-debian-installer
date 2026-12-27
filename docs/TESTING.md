@@ -29,9 +29,13 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 5 | Single-job build completed; 1.9 MiB executable, ELF64 x86-64 PIE, all shared libraries resolved; compiler warning/error scan empty; tracked source unchanged |
 | Build SHA-256 | `d5af7db44679469c4c88850ce3d1767111388534ad0dcc1a3f169ea5f25ecd50` (pilot artifact only) |
 | Post-build resources | 607 MiB available RAM; 2 GiB swap active, 256 KiB used; 34 GB disk available |
+| Step 6 | Upstream make install completed; binary and five configuration files installed in /xlxd and compared byte-for-byte with sources; SHA-256 matched build |
+| Installed permissions | xlxd executable mode 0755; INI mode 0600; other four configs mode 0644; root-owned |
+| Installed defaults | XLX999; wildcard binding; loopback transcoder endpoint; JSON disabled; 26 modules; DMR/YSF/NXDN remote ID retrieval enabled |
+| Post-install state | No XLXD process running; /xlxd 1.9 MiB as reported by du -sh; 34 GB free disk |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 5 complete; Step 6 and reboot persistence pending.** XLXD is compiled, not installed or started. No daemon, protocol, dashboard or audio test has occurred on this fresh instance.
+**Current stopping point: Step 6 complete; Step 7 and reboot persistence pending.** XLXD is compiled and installed but has not started. No daemon, protocol, dashboard or audio test has occurred on this fresh instance.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -44,6 +48,7 @@ The summarized results omit instance identifiers, network addresses and other se
 - [x] Install and record reflector build dependencies
 - [x] Verify and record checked-out upstream revision
 - [x] Compile and verify source version, binary format and required runtime libraries
+- [x] Install and verify binary and pristine configuration files
 - [ ] Validate INI configuration and systemd unit without exposing secrets
 - [ ] Verify daemon starts, stops and restarts cleanly; no unexpected failures
 - [ ] Verify local XLXEcho socket binding, peer on Module E, recorded audio playback, restart/reboot and non-Echo modules unaffected
