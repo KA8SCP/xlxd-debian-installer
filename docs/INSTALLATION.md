@@ -179,9 +179,15 @@ Install Apache, PHP with the Apache module/CLI and cURL support, and curl for lo
 
 Pilot results: Apache 2.4.72, PHP 8.4.29, all PHP files lint clean; Apache config test passed, web user reads XML/PID, local HTTP displayed XLX153 2.7.2 and dashboard1 2.4.7; no errors in the inspected Apache error log. All three services active/enabled, no failed units. Public outbound IPv4 confirmed to match hotspot hostname DNS; external HTTP reachability is not yet verified.
 
-## Step 9A.2 — CallingHome (planned priority)
+## Step 9A.2 — CallingHome (local configuration verified)
 
 The hotspot's four XLX153 alias records contained an address differing from the hostname's DNS result. Operator deferred Echo playback until dashboard registration and address propagation. Confirm the new public IP externally, configure dashboard1 CallingHome with blank `OverrideIPAddress` (server-side autodetection), correct dashboard URL, country and comment. Never publish the private interface address as the public reflector address. Keep hash and last-sync state in a dedicated non-web-accessible directory, protect the hash, and never expose it in logs or GitHub. The pinned index.php triggers CallingHome on dashboard requests, subject to PushDelay (600 seconds by default), so arrange a periodic local trigger and verify successful registration independently of the timestamp. Check directory results, then hotspot/vendor refresh; independent lists may not update immediately. Verify existing hash ownership/registration behavior if the prior installation's identity was lost. The supplied upstream endpoint uses HTTP; review transport and avoid undocumented endpoint substitutions. If HTTPS is subsequently enabled, update the advertised URL.
+
+Pilot configured Active=true, 600-second PushDelay, USA, public HTTP dashboard URL, generic reflector comment, blank OverrideIPAddress, and Module E label. The protected state directory is `/var/lib/xlxd-dashboard`, mode 0700 and owned by www-data. Both invalid `@chmod($HashFile, 0777);` statements in the deployed index.php were replaced with explicit 0600 permissions for the configured hash file and last-call file respectively. The original config and index were backed up outside the web root; the source checkout was not edited. PHP lint passed. Initial request did not create state, but the retry after 51 seconds returned HTTP 200 and generated both state files with mode 0600; effective config confirmed, Apache error log showed no reported CallingHome failures. Cause of first missing state files is unconfirmed. Never regenerate an existing hash or display it.
+
+## Step 9A.3 — Periodic CallingHome and directory verification (next; pending)
+
+Use a systemd one-shot service and timer to request the local dashboard every five minutes, leaving the upstream 600-second push limiter intact (no forced registration on every timer tick). Configure local host resolution for HTTP and later HTTPS; do not bypass TLS verification. Verify timer scheduling and a successful local request, then independently inspect the XLX directory record and last contact/address if exposed. The dashboard writes the timestamp before attempting the outbound API request, so neither local HTTP 200 nor the timestamp alone proves accepted registration. Check directory/host propagation separately.
 
 ## Step 9B — HTTPS (planned)
 

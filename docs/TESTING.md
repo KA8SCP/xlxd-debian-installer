@@ -46,9 +46,10 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Echo runtime | XLXD on local interface:10002/UDP and Echo on 127.0.0.1:10002/UDP; backed up interlink, appended ECHO 127.0.0.1 E; live reload without XLXD restart; XML/logs confirm connect/ack, peer and client on Module E |
 | Step 9A.1 | Apache 2.4.72, PHP 8.4.29, dashboard1 installed; all PHP syntax checks clean; Apache config test passed; XML and PID readable by www-data; local HTTP title XLX153 and versions 2.7.2/2.4.7 verified |
 | Web status | Apache, XLXD and XLXEcho active/enabled; inspected Apache error log empty; no failed units; external HTTP and registration pending |
+| Step 9A.2/R | CallingHome Active=true, blank IP override, 600 sec PushDelay, USA and configured public dashboard URL; protected www-data state directory 0700. Two bad permission statements in deployed index.php corrected to 0600; backups made, PHP lint passed. Initial request did not generate state; retry HTTP 200 with correct title, both state files generated 0600, no reported CallingHome errors. Directory acceptance not yet verified. |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome next, restart/reboot persistence pending.** All three services are active and enabled. External protocol, public dashboard and audio tests remain pending.
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome local configuration verified; periodic trigger, public directory acceptance and restart/reboot persistence pending.** All three services are active and enabled. External protocol, public dashboard and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
