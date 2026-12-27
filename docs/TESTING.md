@@ -39,12 +39,12 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Runtime | XLXD 2.7.2 XML report present; protocol sockets bound to assigned IPv4, JSON UDP 10001 absent, local transcoder client bound to 127.0.0.2:10100 (not proof that AMBEd is running) |
 | Remote ID databases | 304,045 DMR IDs; 8,704 YSF nodes; 21,113 NXDN IDs retrieved from XLX API |
 | Post-start resources | systemd reported 67.1 MiB service memory (peak 67.5 MiB); 583 MiB available RAM; 2 GiB swap active, 256 KiB used |
-| Permission follow-up | Generated XML report mode 0666; tighten to root-owned 0644, check PID file mode, verify persistence across report updates and service restart before dashboard deployment |
+| Step 8A.1R permission follow-up | Initial XML mode 0666, PID 0644. Both root-owned; corrected to 0644; missing systemd drop-in created and loaded; both modes verified after 12-second wait; XLXD remains active. Restart/reboot persistence untested. |
 | Step 8B.1 | Verified narspt/XLXEcho commit 8a54cce758cc81ce593822142a32429b07740193; compiled successfully, ELF64 x86-64 PIE, libc resolved; installed 16,968-byte binary mode 0755, root-owned; compared equal with build; XLXD remains active |
 | Echo build SHA-256 | `fdc4357d3e022b36939f4463dbfc2b830072962c471a3904bbab709405d50113` (pilot artifact only) |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1 execution results not yet supplied, Step 8B.2 activation and reboot persistence pending.** XLXD is active and enabled. Protocol connections, dashboard and audio tests remain pending.
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation and restart/reboot persistence pending.** XLXD is active and enabled. Protocol connections, dashboard and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -64,7 +64,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Install and verify binary and pristine configuration files
 - [x] Verify INI configuration changes and permissions
 - [x] Validate native systemd unit and initial startup without exposing secrets
-- [ ] Correct and validate generated XML/PID permissions
+- [x] Correct and validate generated XML/PID permissions during runtime
+- [ ] Verify generated XML/PID permissions after service restart and reboot
 - [x] Verify initial daemon startup
 - [ ] Verify daemon stops and restarts cleanly; no unexpected failures
 - [x] Build and verify installed pinned XLXEcho binary

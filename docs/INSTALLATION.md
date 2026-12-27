@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6, 7, 8A and 8B.1 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6, 7, 8A, 8A.1R and 8B.1 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -149,13 +149,25 @@ Review the pinned upstream unit at `scripts/xlxd.service`. It uses `Type=forking
 
 Initial native startup succeeded on XLX153: PID file matched systemd MainPID, the configured local interface had the expected protocol listeners, the JSON port had no listener, and XML reported 2.7.2. All three remote ID databases loaded. Enabled at boot; restart/reboot and protocol audio tests remain pending. The generated XML report was mode 0666; this is unnecessarily writable by other local users. The pinned daemon calls umask(0) after forking and rewrites XML using a truncating stream. Plan to tighten the existing report file to root-owned 0644 and ensure it is precreated with that mode by the service at startup; check PID-file permissions and verify persistence before accepting the fix. Preserve the upstream unit and use a version-specific drop-in, not a source edit.
 
+## Step 8A.1R — Report file permissions (verified during runtime)
+
+The first Step 8B.2 safety check stopped before any Echo changes because the report permission drop-in was missing. The recovery step found XML mode 0666 and PID mode 0644, verified both files were root-owned regular files, corrected both to 0644, and created `/etc/systemd/system/xlxd.service.d/10-file-permissions.conf`. The upstream unit is unchanged.
+
+```ini
+[Service]
+UMask=0022
+ExecStartPre=/usr/bin/install -o root -g root -m 0644 /dev/null /var/log/xlxd.xml
+```
+
+Systemd reload and unit verification succeeded. Both modes remained 0644 after waiting 12 seconds for the XML refresh, and systemd listed the drop-in. XLXD remained active and was not restarted. Verify the pre-start action and file modes after service restart and reboot before declaring persistence validated. For reruns, inspect any existing drop-in and stop if its contents differ; do not overwrite unrelated settings.
+
 ## Step 8B.1 — Build and install Echo/parrot (verified)
 
 The pilot cloned narspt/XLXEcho to `/usr/local/src/XLXEcho`, verified commit `8a54cce758cc81ce593822142a32429b07740193`, built with `gcc -o xlxecho xlxecho.c`, verified ELF64 PIE and linked libraries, and installed `/xlxd/xlxecho` with mode 0755 and root ownership. The installed binary equals the build artifact; XLXD remained active.
 
 ## Step 8B.2 — Echo service and Module E interlink (next; pending)
 
-First recheck Step 8A.1 completion (no execution output has been supplied yet). Follow the [Echo plan](ECHO.md) for the local peer, and confirm the interface-specific XLXD socket leaves loopback UDP 10002 available. Proposed service retains XLX839 lifecycle dependencies, but uses a dedicated dynamic unprivileged service user and systemd journal because the pinned program needs neither root nor write access to files. Test that adaptation; do not silently add a peer to an existing interlink configuration. Start Echo locally and verify the socket before adding `ECHO 127.0.0.1 E`. Wait for live interlink reload and verify peer/Module E in logs and report before enabling at boot. Perform actual D-Star audio playback and validate restart behavior in later tests.
+Step 8A.1R was verified at runtime; retain the permission safety gate before Echo activation. Follow the [Echo plan](ECHO.md) for the local peer, and confirm the interface-specific XLXD socket leaves loopback UDP 10002 available. Proposed service retains XLX839 lifecycle dependencies, but uses a dedicated dynamic unprivileged service user and systemd journal because the pinned program needs neither root nor write access to files. Test that adaptation; do not silently add a peer to an existing interlink configuration. Start Echo locally and verify the socket before adding `ECHO 127.0.0.1 E`. Wait for live interlink reload and verify peer/Module E in logs and report before enabling at boot. Perform actual D-Star audio playback and validate restart behavior in later tests.
 
 ## Step 9B — HTTPS (planned)
 
