@@ -173,9 +173,11 @@ Step 8A.1R was verified at runtime; retain the permission safety gate before Ech
 
 Use an authorized remote test client with correct public DNS and restricted test firewall access. Connect to XLX153 Module E, transmit a brief identified test message, unkey, and listen for the returned audio. Confirm playback by operator report and review timestamped XLXD logs for the test. Peer connection alone is not proof of playback. Restart/reboot and other protocol tests are separate.
 
-## Step 9A — dashboard1 HTTP (next; pending)
+## Step 9A.1 — dashboard1 HTTP (verified locally)
 
 Install Apache, PHP with the Apache module/CLI and cURL support, and curl for local HTTP checks. Deploy only the pinned `dashboard1` tree into `/var/www/xlxd`, root-owned, with read-only web access. Add a matching ServerName virtual host, disable directory listing and deny web access to the bundled legacy `log` directory (its PHP page has a hard-coded password and reads host logs). Do not grant Apache access to system logs. Check configuration syntax, PHP syntax, local web access, XML/PID read access and dashboard version/peer data. Keep CallingHome disabled until the local dashboard and public DNS are verified.
+
+Pilot results: Apache 2.4.72, PHP 8.4.29, all PHP files lint clean; Apache config test passed, web user reads XML/PID, local HTTP displayed XLX153 2.7.2 and dashboard1 2.4.7; no errors in the inspected Apache error log. All three services active/enabled, no failed units. Public outbound IPv4 confirmed to match hotspot hostname DNS; external HTTP reachability is not yet verified.
 
 ## Step 9A.2 — CallingHome (planned priority)
 

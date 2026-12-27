@@ -27,8 +27,8 @@
 | 8B.1 | Build and install pinned XLXEcho binary | Verified |
 | 8B.2 | Activate local XLXEcho peer on Module E; validate sockets | Verified |
 | 8B.3 | Verify D-Star Echo audio playback | Deferred by operator until directory/address propagation |
-| 9A | Deploy dashboard1, Apache/PHP and XML access | Next |
-| 9A.2 | Configure CallingHome and verify public directory registration | Priority after dashboard HTTP validation |
+| 9A.1 | Deploy dashboard1, Apache/PHP and XML access | Local HTTP verified |
+| 9A.2 | Configure CallingHome and verify public directory registration | Next; external registration pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Planned; see [HTTPS](HTTPS.md) |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Pending |
 | 11 | Verify restart/reboot, persistence and log handling | Pending |

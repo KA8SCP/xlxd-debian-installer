@@ -44,13 +44,15 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Echo build SHA-256 | `fdc4357d3e022b36939f4463dbfc2b830072962c471a3904bbab709405d50113` (pilot artifact only) |
 | Step 8B.2 | Native XLXEcho systemd unit validated; dynamic non-root UID observed; both services active and enabled; no failed units |
 | Echo runtime | XLXD on local interface:10002/UDP and Echo on 127.0.0.1:10002/UDP; backed up interlink, appended ECHO 127.0.0.1 E; live reload without XLXD restart; XML/logs confirm connect/ack, peer and client on Module E |
+| Step 9A.1 | Apache 2.4.72, PHP 8.4.29, dashboard1 installed; all PHP syntax checks clean; Apache config test passed; XML and PID readable by www-data; local HTTP title XLX153 and versions 2.7.2/2.4.7 verified |
+| Web status | Apache, XLXD and XLXEcho active/enabled; inspected Apache error log empty; no failed units; external HTTP and registration pending |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard/CallingHome prioritized, restart/reboot persistence pending.** Both services are active and enabled. External protocol connections, dashboard and audio tests remain pending.
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome next, restart/reboot persistence pending.** All three services are active and enabled. External protocol, public dashboard and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
-On 2026-12-27, a connection attempt from the operator's Alpine-based hotspot failed. Read-only checks found DCS153, XLX153, REF153 and XRF153 host records all pointed to a different IPv4 address from hostname DNS. The new instance's public IP is still to be independently confirmed. The operator chose to prioritize dashboard1 and CallingHome registration before retrying Echo playback. No hotspot host files were changed; the discrepancy is evidence of a likely connection issue, not yet a verified root cause.
+On 2026-12-27, a connection attempt from the operator's Alpine-based hotspot failed. Read-only checks found DCS153, XLX153, REF153 and XRF153 host records all pointed to a different IPv4 address from hostname DNS. Subsequent outbound public IPv4 check on XLX153 confirmed the DNS result, not the address in the hotspot's host records. The operator chose to prioritize dashboard1 and CallingHome registration before retrying Echo playback. No hotspot host files were changed; the discrepancy is evidence of a likely connection issue, not yet a verified root cause.
 
 ## Existing fleet reference (not a pilot test)
 
@@ -75,7 +77,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Build and verify installed pinned XLXEcho binary
 - [x] Verify local XLXEcho socket binding and peer on Module E
 - [ ] Verify recorded audio playback, restart/reboot and non-Echo modules unaffected
-- [ ] Verify PID/XML files, permissions and dashboard1 data refresh under web user
+- [x] Verify PID/XML read access and dashboard1 initial local HTTP render under web user
+- [ ] Verify dashboard refresh behavior and public HTTP/HTTPS
 - [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override
 - [ ] Verify each enabled protocol using an actual remote link and bidirectional audio test
