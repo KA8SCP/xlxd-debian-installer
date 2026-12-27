@@ -18,8 +18,9 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 6: binary and all five default configuration files installed and verified; daemon remains stopped.
 - Step 7: XLX153 callsign and assigned interface IPv4 configured; JSON remains disabled.
 - Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
+- Step 8A: native systemd service active/enabled, PID and XML verified, ID databases retrieved. XML write permissions need tightening before dashboard deployment.
 - Planned Step 8B: local XLXEcho/parrot enabled by default on Module E; configurable or disableable.
-- Service startup, dashboard, protocol and restart tests are pending.
+- Echo installation, dashboard, protocol and restart tests are pending.
 
 ## Documentation
 

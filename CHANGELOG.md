@@ -9,6 +9,7 @@
 - Recorded clean XLX153 Debian 13 baseline and successful activation of 2 GiB persistent swap; reboot verification remains pending.
 - Verified Step 2B: Debian package indexes refreshed; no upgrades required, package checks clean, no failed services, and swap remains active.
 - Verified Step 4: cloned and pinned MW0MWZ XLXD 2.7.2, confirmed origin/version/required files and clean working tree.
+- Verified Step 8A initial service startup: native systemd, PID/XML, interface binding, disabled JSON, remote ID databases and boot enablement. World-writable XML report permission follow-up pending.
 - Verified Step 7: backed up pristine INI and set XLX153 callsign and assigned local interface listen address; JSON disabled and daemon stopped.
 - Verified Step 6: upstream install target completed; installed binary checksum and five config files match the source, INI is mode 0600, and XLXD remains stopped.
 - Verified Step 5: XLXD compiled successfully using one build job; binary format, SHA-256 and shared-library resolution recorded, no warnings reported by the log scan or tracked source changes.

@@ -23,7 +23,7 @@
 | 5 | Build with memory-appropriate parallelism | Verified |
 | 6 | Review and install binary, configuration and required data | Verified |
 | 7 | Configure reflector identity, modules and network settings | Verified; runtime binding pending |
-| 8A | Configure version-specific systemd service; validate startup | Pending |
+| 8A | Configure version-specific systemd service; validate startup | Initial startup verified; XML permission follow-up pending |
 | 8B | Install and validate local XLXEcho parrot peer on Module E | Planned; see [Echo](ECHO.md) |
 | 9A | Deploy dashboard1, Apache/PHP and XML access | Pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Planned; see [HTTPS](HTTPS.md) |

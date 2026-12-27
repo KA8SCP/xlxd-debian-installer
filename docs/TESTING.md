@@ -35,9 +35,14 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Post-install state | No XLXD process running; /xlxd 1.9 MiB as reported by du -sh; 34 GB free disk |
 | Step 7 | Pristine INI backed up; only callsign and listen address changed. Callsign XLX153; route-selected assigned non-loopback interface IPv4; JSON disabled, local transcoder endpoint unchanged; mode 0600 root-owned |
 | Post-configuration | No active interlink entries; no XLXD process; runtime socket validation pending |
+| Step 8A | Native systemd unit verified, started successfully and enabled; MainPID matched PID file; no restarts or failed units |
+| Runtime | XLXD 2.7.2 XML report present; protocol sockets bound to assigned IPv4, JSON UDP 10001 absent, local transcoder client bound to 127.0.0.2:10100 (not proof that AMBEd is running) |
+| Remote ID databases | 304,045 DMR IDs; 8,704 YSF nodes; 21,113 NXDN IDs retrieved from XLX API |
+| Post-start resources | systemd reported 67.1 MiB service memory (peak 67.5 MiB); 583 MiB available RAM; 2 GiB swap active, 256 KiB used |
+| Permission follow-up | Generated XML report mode 0666; tighten to root-owned 0644, check PID file mode, verify persistence across report updates and service restart before dashboard deployment |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 7 complete; Step 8A and reboot persistence pending.** XLXD is compiled, installed and configured but has not started. No daemon, protocol, dashboard or audio test has occurred on this fresh instance.
+**Current stopping point: Step 8A initial startup complete; XML permission follow-up, Step 8B and reboot persistence pending.** XLXD is active and enabled. Protocol connections, dashboard and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -56,8 +61,10 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Compile and verify source version, binary format and required runtime libraries
 - [x] Install and verify binary and pristine configuration files
 - [x] Verify INI configuration changes and permissions
-- [ ] Validate native systemd unit without exposing secrets
-- [ ] Verify daemon starts, stops and restarts cleanly; no unexpected failures
+- [x] Validate native systemd unit and initial startup without exposing secrets
+- [ ] Correct and validate generated XML/PID permissions
+- [x] Verify initial daemon startup
+- [ ] Verify daemon stops and restarts cleanly; no unexpected failures
 - [ ] Verify local XLXEcho socket binding, peer on Module E, recorded audio playback, restart/reboot and non-Echo modules unaffected
 - [ ] Verify PID/XML files, permissions and dashboard1 data refresh under web user
 - [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run

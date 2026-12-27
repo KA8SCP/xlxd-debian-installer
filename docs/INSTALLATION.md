@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6 and 7 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6, 7 and 8A have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -143,9 +143,11 @@ Back up the pristine INI. Set `CALLSIGN` to the intended unique reflector identi
 
 On the pilot the route-selected IPv4 was verified as assigned to the local interface, the original INI was backed up, and the only changes were `CALLSIGN=XLX153` and the interface-specific `LISTEN_IP`. The file remains root-owned mode 0600; JSON remains disabled, transcoder endpoint remains loopback and no active interlink entries exist. No XLXD process was running. Actual address omitted from public documentation.
 
-## Step 8A — Native systemd service (next; pending)
+## Step 8A — Native systemd service (initial startup verified)
 
 Review the pinned upstream unit at `scripts/xlxd.service`. It uses `Type=forking`, `PIDFile=/var/log/xlxd.pid`, `ExecStart=/xlxd/xlxd /xlxd/xlxd.ini`, root service identity, and `Restart=on-abnormal`; ensure the configured PID path matches. Install the unit only after checking for existing units and stale PID files. Verify with systemd-analyze, reload and start under controlled test-only network exposure, then check actual MainPID, PID file, UDP listeners, XML report and logs. Enable only after initial verification. A running process is not proof of working network/protocol connections. Review newer upstream fixes before making this pinned test version publicly available.
+
+Initial native startup succeeded on XLX153: PID file matched systemd MainPID, the configured local interface had the expected protocol listeners, the JSON port had no listener, and XML reported 2.7.2. All three remote ID databases loaded. Enabled at boot; restart/reboot and protocol audio tests remain pending. The generated XML report was mode 0666; this is unnecessarily writable by other local users. The pinned daemon calls umask(0) after forking and rewrites XML using a truncating stream. Plan to tighten the existing report file to root-owned 0644 and ensure it is precreated with that mode by the service at startup; check PID-file permissions and verify persistence before accepting the fix. Preserve the upstream unit and use a version-specific drop-in, not a source edit.
 
 ## Step 8B — Echo/parrot (planned)
 
