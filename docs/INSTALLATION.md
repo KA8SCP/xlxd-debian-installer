@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B and 3 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3 and 4 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -100,9 +100,36 @@ Review the upgrade prompt and any restart request. Do not automatically reboot; 
 
 Review the pinned upstream [installation instructions](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/README.md#installation) and [reflector makefile](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/src/makefile). The reflector makefile uses g++, C++11 and pthreads without a separate third-party link-library flag. Begin with git, ca-certificates and build-essential; defer Apache/PHP and optional AMBEd-specific dependencies until their respective stages. Review the APT transaction before installing and record installed versions. The pilot installed git, ca-certificates and build-essential after reviewing the APT transaction. Verified GCC/G++ 14.2.0, Git 2.47.3 and GNU Make 4.4.1; package checks were clean and no failed systemd units were present. See [Testing](TESTING.md) for exact package versions. No build has yet been attempted.
 
-## Step 4 — Source retrieval (next; pending)
+## Step 4 — Source retrieval (verified)
 
-Retrieve MW0MWZ/xlxd at the pinned 2.7.2 commit and verify the checked-out revision. Do not build or install until source provenance and nominal version are confirmed.
+Retrieve MW0MWZ/xlxd at the pinned 2.7.2 commit and verify the checked-out revision. The pilot successfully cloned into /usr/local/src/xlxd, checked out the exact commit in detached HEAD state, confirmed 2.7.2 in src/main.h, verified the origin and required source files, and found no working-tree changes.
+
+Reproduce on a fresh system after ensuring the destination does not already exist:
+
+```bash
+(
+  set -Eeuo pipefail
+  SOURCE=/usr/local/src/xlxd
+  COMMIT=f1169095d2b6358179ef953b58876b20b23d1d7f
+  test ! -e "$SOURCE" && test ! -L "$SOURCE" || exit 1
+  mkdir -p /usr/local/src
+  git clone --no-checkout https://github.com/MW0MWZ/xlxd.git "$SOURCE"
+  cd "$SOURCE"
+  git checkout --detach "$COMMIT"
+  test "$(git rev-parse HEAD)" = "$COMMIT"
+  git log -1 --format=fuller
+  git remote -v
+  grep -E '^#define VERSION_(MAJOR|MINOR|REVISION)' src/main.h
+  ls -ld src config scripts dashboard1
+  ls -l src/makefile config/xlxd.ini scripts/xlxd.service
+  test -z "$(git status --porcelain)"
+  du -sh "$SOURCE"
+)
+```
+
+## Step 5 — Compile reflector (next; pending)
+
+For the low-memory pilot, use a single build job (`make -j1` in `src`) and capture complete output with pipefail. Confirm the exact commit and clean source before starting. Verify the resulting binary and shared-library resolution without starting it. Do not run `make install` until the build results are reviewed.
 
 ## Step 8B — Echo/parrot (planned)
 

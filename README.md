@@ -12,7 +12,8 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 1: clean Debian 13 baseline verified.
 - Step 2A: 2 GiB persistent swap configured and active; reboot verification pending.
 - Step 2B: operating-system package preparation verified; no upgrades required.
-- Step 3: build dependencies verified; source retrieval is next.
+- Step 3: build dependencies verified.
+- Step 4: exact MW0MWZ XLXD 2.7.2 revision checked out and verified; compilation is next.
 - Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
 - Planned Step 8B: local XLXEcho/parrot enabled by default on Module E; configurable or disableable.
 - XLXD compilation, installation, dashboard, protocol and restart tests are pending.

@@ -19,7 +19,7 @@
 | 2A | Prepare persistent swap on low-memory VM | Configured, active |
 | 2B | Update Debian packages; verify OS health | Verified; no upgrades required |
 | 3 | Install reviewed reflector build dependencies | Verified |
-| 4 | Fetch and verify pinned XLXD source; record provenance | Pending |
+| 4 | Fetch and verify pinned XLXD source; record provenance | Verified |
 | 5 | Build with memory-appropriate parallelism | Pending |
 | 6 | Review and install binary, configuration and required data | Pending |
 | 7 | Configure reflector identity, modules and network settings | Pending |

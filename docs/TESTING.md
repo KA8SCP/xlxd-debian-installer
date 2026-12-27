@@ -24,9 +24,11 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 3 | git 1:2.47.3-0+deb13u1; ca-certificates 20250419+deb13u1; build-essential 12.12; gcc and g++ 4:14.2.0-1; libc6-dev:amd64 2.41-12+deb13u6; make 4.4.1-2 |
 | Tool versions | Git 2.47.3; GCC and G++ 14.2.0 (Debian 14.2.0-19); GNU Make 4.4.1 |
 | Post-dependencies | Package checks clean; no failed units; 667 MiB available RAM; 2 GiB swap active (256 KiB used); 34 GB disk available |
+| Step 4 | MW0MWZ/xlxd origin verified; exact commit f1169095d2b6358179ef953b58876b20b23d1d7f checked out in detached HEAD; source version 2.7.2 |
+| Source inspection | Required src, config, scripts, dashboard1 directories and makefile, INI and service files present; clean working tree; checkout 9.6 MiB as reported by du -sh |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 3 complete; Step 4 and reboot persistence pending.** No XLXD build, daemon, protocol, dashboard or audio test has occurred on this fresh instance.
+**Current stopping point: Step 4 complete; Step 5 and reboot persistence pending.** No XLXD build, daemon, protocol, dashboard or audio test has occurred on this fresh instance.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -37,7 +39,7 @@ The summarized results omit instance identifiers, network addresses and other se
 - [x] Complete package updates and verify OS health
 - [ ] Verify swap persistence following reboot
 - [x] Install and record reflector build dependencies
-- [ ] Verify and record checked-out upstream revision
+- [x] Verify and record checked-out upstream revision
 - [ ] Compile and verify version, binary and required runtime libraries
 - [ ] Validate INI configuration and systemd unit without exposing secrets
 - [ ] Verify daemon starts, stops and restarts cleanly; no unexpected failures

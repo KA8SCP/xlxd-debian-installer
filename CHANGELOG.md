@@ -8,6 +8,7 @@
 - Documented the target MW0MWZ XLXD 2.7.2 candidate and separate planned 2.8.x validation; dashboard1 only.
 - Recorded clean XLX153 Debian 13 baseline and successful activation of 2 GiB persistent swap; reboot verification remains pending.
 - Verified Step 2B: Debian package indexes refreshed; no upgrades required, package checks clean, no failed services, and swap remains active.
+- Verified Step 4: cloned and pinned MW0MWZ XLXD 2.7.2, confirmed origin/version/required files and clean working tree; compilation pending.
 - Verified Step 3: build dependencies installed and versioned; package checks clean, no failed units, swap active.
 - Added planned optional Certbot/Let's Encrypt HTTPS for dashboard1, enabled for the pilot, including renewal and firewall acceptance gates.
 - Added planned standalone XLXEcho echo/parrot support, enabled by default on Module E for fresh installs; documented socket binding and service lifecycle validation.
