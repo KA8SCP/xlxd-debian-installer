@@ -14,5 +14,6 @@
 - Verified Step 3: build dependencies installed and versioned; package checks clean, no failed units, swap active.
 - Added planned optional Certbot/Let's Encrypt HTTPS for dashboard1, enabled for the pilot, including renewal and firewall acceptance gates.
 - Added planned standalone XLXEcho echo/parrot support, enabled by default on Module E for fresh installs; documented socket binding and service lifecycle validation.
+- Documented the read-only XLX839 working Echo reference: Module E, separate UDP 10002 socket bindings, active/enabled services and lifecycle configuration; native systemd adaptation and pilot playback still pending.
 - Added installation, firewall, compatibility, testing and development documentation.
 - Preserved the original installer and templates. No revised executable installer, production deployment, or release has been approved.

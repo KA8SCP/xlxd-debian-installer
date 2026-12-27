@@ -14,6 +14,42 @@ Upstream uses a single C file, built with gcc. The established fleet configurati
 - Separate `xlxecho.service`, starting after and lifecycle-coupled to `xlxd.service`, with supervised restart and boot enablement. Validate dependency semantics, startup ordering and recovery on the exact XLXD service version; use least privilege where possible.
 - Reserve E for testing, avoiding conflicting peer assignments or recurring links. Do not silently overwrite existing interlink entries.
 
+## Working fleet reference: XLX839
+
+Read-only inspection on 2026-12-27 confirmed both XLXD and XLXEcho active and enabled. The operator reports a working Echo installation; the inspection verified running processes and configuration, not a new live audio test.
+
+| Item | Observed |
+| --- | --- |
+| Interlink | `ECHO 127.0.0.1 E` |
+| XLXD socket | Assigned private interface IPv4:10002/UDP |
+| XLXEcho socket | 127.0.0.1:10002/UDP |
+| Echo process | Running as root, about 14 days uptime |
+| Binary | /xlxd/xlxecho, 16,976 bytes |
+| SHA-256 | `86370fd808b1df180f074a1f37906719a4c280d015392213d82abb767b4bc672` (reference artifact only) |
+| XLXD service | Legacy SysV wrapper via /etc/init.d/xlxd, Type=forking, systemd MainPID=0 |
+
+Observed XLX839 Echo unit (reference, not yet validated on the pilot):
+
+```ini
+[Unit]
+Description=XLXEcho Service
+After=xlxd.service
+BindsTo=xlxd.service
+
+[Service]
+ExecStart=/xlxd/xlxecho ECHO 127.0.0.1
+Restart=always
+User=root
+WorkingDirectory=/xlxd
+StandardOutput=append:/var/log/xlxecho.log
+StandardError=append:/var/log/xlxecho.log
+
+[Install]
+WantedBy=multi-user.target xlxd.service
+```
+
+Use the dependency and binding pattern as the starting point on XLX153, which will have the upstream native systemd XLXD service instead of the SysV wrapper. Test restart ordering and boot recovery rather than assume identical behavior; review least privilege, restart delay and logging/rotation before finalizing the unit. The reference binary checksum is not a required match for a fresh Debian 13 build; its source provenance was not established by this inspection. No XLX839 changes were made, and private addresses and process identifiers are omitted here.
+
 ## Important: shared port binding
 
 The pinned [XLXEcho source](https://github.com/narspt/XLXEcho/blob/8a54cce758cc81ce593822142a32429b07740193/xlxecho.c) binds UDP 10002 to the supplied listen address. The pinned XLXD 2.7.2 [UDP socket code](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/src/cudpsocket.cpp) binds sockets to the configured reflector listen address without an evident reuse option. A wildcard reflector bind (`LISTEN_IP=0.0.0.0`) can conflict with Echo's loopback socket. Review this at Step 7 before starting either service. Test binding XLXD to the actual local interface IPv4 address (the private NIC address on NATed cloud instances, not the public NAT address) and Echo to loopback; check protocol and CallingHome behavior before accepting that layout. No additional public firewall port is required for local Echo.

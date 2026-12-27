@@ -39,6 +39,10 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
+## Existing fleet reference (not a pilot test)
+
+Read-only XLX839 checks on 2026-12-27 verified both services enabled and active, ECHO on Module E, separate UDP 10002 bindings to the local interface and loopback, and the existing Echo unit's dependency/restart configuration. XLX839 uses a legacy SysV XLXD wrapper; the pilot will use the native systemd unit. See [Echo reference](ECHO.md#working-fleet-reference-xlx839). Live playback on XLX153 remains untested.
+
 ## Acceptance checklist
 
 - [x] Capture clean OS baseline
