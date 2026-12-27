@@ -16,7 +16,7 @@
 | --- | --- | --- |
 | 1 | Clean OS baseline and preliminary cloud firewall | Baseline verified; firewall connectivity pending |
 | 2A | Prepare persistent swap on low-memory VM | Configured, active |
-| 2B | Update Debian packages; verify OS health | Pending |
+| 2B | Update Debian packages; verify OS health | Verified; no upgrades required |
 | 3 | Install reviewed build and runtime dependencies | Pending |
 | 4 | Fetch and verify pinned XLXD source; record provenance | Pending |
 | 5 | Build with memory-appropriate parallelism | Pending |

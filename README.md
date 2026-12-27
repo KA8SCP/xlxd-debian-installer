@@ -11,7 +11,8 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - XLX153 is the clean-install pilot, separate from the existing production fleet.
 - Step 1: clean Debian 13 baseline verified.
 - Step 2A: 2 GiB persistent swap configured and active; reboot verification pending.
-- Step 2B: operating-system package updates pending.
+- Step 2B: operating-system package preparation verified; no upgrades required.
+- Step 3: build dependencies pending.
 - XLXD compilation, installation, dashboard, protocol and restart tests are pending.
 
 ## Documentation

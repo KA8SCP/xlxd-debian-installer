@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Only stages 1 and 2A have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A and 2B have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -73,9 +73,9 @@ For a low-memory pilot without existing swap, the following reproduces the proce
 
 Expected: 2 GiB swap active, mode 0600, and a valid fstab. The pilot's fstab check reported zero errors and one warning concerning the regular-file swap source; this warning was reviewed with swap active. If there is a genuine error, stop and inspect the backup and new entry before rebooting. Reboot verification is still pending. A 2 GiB swapfile is a pilot choice; it is not a universal requirement.
 
-## Step 2B — Package updates (next; not yet performed)
+## Step 2B — Package updates (verified)
 
-On the clean pilot, review available package upgrades, then update in a controlled session. These commands are proposed for the next stage, not yet validated on XLX153.
+On the clean pilot, review available package upgrades, then update in a controlled session. The following is a reproducible equivalent of the package preparation performed on XLX153.
 
 ```bash
 (
@@ -94,7 +94,11 @@ On the clean pilot, review available package upgrades, then update in a controll
 )
 ```
 
-Review the upgrade prompt and any restart request. Do not automatically reboot; coordinate a reboot if needed and repeat the baseline checks, including swap. Stop here pending review before installing build dependencies.
+Review the upgrade prompt and any restart request. Do not automatically reboot; coordinate a reboot if needed and repeat the baseline checks, including swap. On 2026-12-27, all configured package indexes refreshed successfully. There were zero upgrades, installs, removals or held-back upgrades; package checks returned without errors, no reboot-required flag was present, and no failed units were listed. Swap remained active. Reboot persistence is still pending.
+
+## Step 3 — Build prerequisites (next; pending)
+
+Review the pinned upstream [installation instructions](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/README.md#installation) and [reflector makefile](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/src/makefile). The reflector makefile uses g++, C++11 and pthreads without a separate third-party link-library flag. Begin with git, ca-certificates and build-essential; defer Apache/PHP and optional AMBEd-specific dependencies until their respective stages. Review the APT transaction before installing and record installed versions. No build has yet been attempted.
 
 ## Later stages
 
