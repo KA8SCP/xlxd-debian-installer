@@ -42,9 +42,11 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 8A.1R permission follow-up | Initial XML mode 0666, PID 0644. Both root-owned; corrected to 0644; missing systemd drop-in created and loaded; both modes verified after 12-second wait; XLXD remains active. Restart/reboot persistence untested. |
 | Step 8B.1 | Verified narspt/XLXEcho commit 8a54cce758cc81ce593822142a32429b07740193; compiled successfully, ELF64 x86-64 PIE, libc resolved; installed 16,968-byte binary mode 0755, root-owned; compared equal with build; XLXD remains active |
 | Echo build SHA-256 | `fdc4357d3e022b36939f4463dbfc2b830072962c471a3904bbab709405d50113` (pilot artifact only) |
+| Step 8B.2 | Native XLXEcho systemd unit validated; dynamic non-root UID observed; both services active and enabled; no failed units |
+| Echo runtime | XLXD on local interface:10002/UDP and Echo on 127.0.0.1:10002/UDP; backed up interlink, appended ECHO 127.0.0.1 E; live reload without XLXD restart; XML/logs confirm connect/ack, peer and client on Module E |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation and restart/reboot persistence pending.** XLXD is active and enabled. Protocol connections, dashboard and audio tests remain pending.
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback and restart/reboot persistence pending.** Both services are active and enabled. External protocol connections, dashboard and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -69,7 +71,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Verify initial daemon startup
 - [ ] Verify daemon stops and restarts cleanly; no unexpected failures
 - [x] Build and verify installed pinned XLXEcho binary
-- [ ] Verify local XLXEcho socket binding, peer on Module E, recorded audio playback, restart/reboot and non-Echo modules unaffected
+- [x] Verify local XLXEcho socket binding and peer on Module E
+- [ ] Verify recorded audio playback, restart/reboot and non-Echo modules unaffected
 - [ ] Verify PID/XML files, permissions and dashboard1 data refresh under web user
 - [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override

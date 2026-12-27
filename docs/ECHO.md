@@ -1,10 +1,10 @@
-# Local echo / parrot — planned Step 8B
+# Local echo / parrot — Step 8B
 
 The standard for new fleet installs is Module E. Provide an installer option to disable echo or choose a different valid module. Preserve existing administrator-defined assignments in any future upgrade workflow. The upstream example uses Z, not the fleet default E.
 
 ## Implementation candidate
 
-Use the existing [narspt/XLXEcho](https://github.com/narspt/XLXEcho) standalone local peer rather than assuming the reflector has an equivalent built-in feature. Initial source-review pin: [8a54cce](https://github.com/narspt/XLXEcho/tree/8a54cce758cc81ce593822142a32429b07740193). On 2026-12-27 XLX153 successfully fetched, compiled and installed this exact revision; see [Testing](TESTING.md) for the binary checksum. Echo service activation is pending. Source declares GPL-3.0-or-later; preserve notices and review license requirements before redistribution.
+Use the existing [narspt/XLXEcho](https://github.com/narspt/XLXEcho) standalone local peer rather than assuming the reflector has an equivalent built-in feature. Initial source-review pin: [8a54cce](https://github.com/narspt/XLXEcho/tree/8a54cce758cc81ce593822142a32429b07740193). On 2026-12-27 XLX153 successfully fetched, compiled and installed this exact revision; see [Testing](TESTING.md) for the binary checksum. Echo peer activation verified; actual playback pending. Source declares GPL-3.0-or-later; preserve notices and review license requirements before redistribution.
 
 Upstream uses a single C file, built with gcc. The established fleet configuration is:
 
@@ -56,11 +56,37 @@ The pinned [XLXEcho source](https://github.com/narspt/XLXEcho/blob/8a54cce758cc8
 
 XLXEcho advertises XLX protocol version 2.5.0 and handles 27/45-byte DV frames. Do not infer M17 or P25 codec echo support from normal XLXD support; test each intended mode separately. Keep the standard D-Star echo test as the first gate.
 
-## Planned pilot service adaptation
+## Pilot service adaptation (verified initial startup)
 
-Keep the verified XLX839 lifecycle pattern (`After`, `BindsTo`, `WantedBy` for both multi-user.target and xlxd.service), but test a dedicated dynamic user (`DynamicUser=yes`, `User=xlxecho`), journal logging and five-second restart delay. The reviewed program only binds an unprivileged UDP port and uses in-memory recording, so root and a writable log file are unnecessary. This is a proposed hardening adaptation, not a change to the XLX839 reference. Start and confirm the loopback listener before adding the single pilot interlink entry; live reload runs every 30 seconds and peer retry every 5 seconds in the pinned XLXD source. Verify peer in the XML report and logs, then enable the service if successful. No additional public port is needed.
+Keep the verified XLX839 lifecycle pattern (`After`, `BindsTo`, `WantedBy` for both multi-user.target and xlxd.service), but test a dedicated dynamic user (`DynamicUser=yes`, `User=xlxecho`), journal logging and five-second restart delay. The reviewed program only binds an unprivileged UDP port and uses in-memory recording, so root and a writable log file are unnecessary. This is a tested initial-startup hardening adaptation, not a change to the XLX839 reference. Start and confirm the loopback listener before adding the single pilot interlink entry; live reload runs every 30 seconds and peer retry every 5 seconds in the pinned XLXD source. Verify peer in the XML report and logs, then enable the service if successful. No additional public port is needed.
 
-## Acceptance tests (pending)
+### Tested XLX153 unit
+
+```ini
+[Unit]
+Description=XLXEcho Service
+After=xlxd.service
+BindsTo=xlxd.service
+
+[Service]
+Type=simple
+ExecStart=/xlxd/xlxecho ECHO 127.0.0.1
+Restart=always
+RestartSec=5
+User=xlxecho
+DynamicUser=yes
+NoNewPrivileges=yes
+WorkingDirectory=/xlxd
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target xlxd.service
+```
+
+On 2026-12-27, unit verification and startup succeeded. Process ran with a numeric non-root dynamic UID, both UDP 10002 bindings were confirmed, and XLXD connected to the ECHO peer on E after live interlink reload. Logs show connect packet, acknowledgement, peer and client registration; XML reports ECHO, loopback, linked module E, XLX. Both services were enabled and active; no failed systemd units were listed. Actual playback, dashboard verification and lifecycle/reboot tests remain pending.
+
+## Acceptance tests
 
 - Verify exact source revision, build and service configuration.
 - Verify separate XLXD and Echo UDP 10002 bindings, with Echo only on loopback.

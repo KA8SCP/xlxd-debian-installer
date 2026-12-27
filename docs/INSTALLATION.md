@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6, 7, 8A, 8A.1R and 8B.1 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6, 7, 8A, 8A.1R, 8B.1 and 8B.2 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -165,9 +165,13 @@ Systemd reload and unit verification succeeded. Both modes remained 0644 after w
 
 The pilot cloned narspt/XLXEcho to `/usr/local/src/XLXEcho`, verified commit `8a54cce758cc81ce593822142a32429b07740193`, built with `gcc -o xlxecho xlxecho.c`, verified ELF64 PIE and linked libraries, and installed `/xlxd/xlxecho` with mode 0755 and root ownership. The installed binary equals the build artifact; XLXD remained active.
 
-## Step 8B.2 — Echo service and Module E interlink (next; pending)
+## Step 8B.2 — Echo service and Module E interlink (verified)
 
-Step 8A.1R was verified at runtime; retain the permission safety gate before Echo activation. Follow the [Echo plan](ECHO.md) for the local peer, and confirm the interface-specific XLXD socket leaves loopback UDP 10002 available. Proposed service retains XLX839 lifecycle dependencies, but uses a dedicated dynamic unprivileged service user and systemd journal because the pinned program needs neither root nor write access to files. Test that adaptation; do not silently add a peer to an existing interlink configuration. Start Echo locally and verify the socket before adding `ECHO 127.0.0.1 E`. Wait for live interlink reload and verify peer/Module E in logs and report before enabling at boot. Perform actual D-Star audio playback and validate restart behavior in later tests.
+Step 8A.1R was verified at runtime; retain the permission safety gate before Echo activation. Follow the [Echo plan](ECHO.md) for the local peer, and confirm the interface-specific XLXD socket leaves loopback UDP 10002 available. Proposed service retains XLX839 lifecycle dependencies, but uses a dedicated dynamic unprivileged service user and systemd journal because the pinned program needs neither root nor write access to files. Test that adaptation; do not silently add a peer to an existing interlink configuration. Start Echo locally and verify the socket before adding `ECHO 127.0.0.1 E`. Wait for live interlink reload and verify peer/Module E in logs and report before enabling at boot. On XLX153 the adapted unit started successfully with a non-root dynamic UID; the two UDP 10002 listeners coexisted. The interlink file was backed up and the ECHO entry appended; gatekeeper picked it up without restarting XLXD. The connect/ack, peer and client entries for E were observed in logs and XML. Both services were enabled and active and no failed units were listed. See [ECHO.md](ECHO.md) for the tested unit.
+
+## Step 8B.3 — D-Star Echo playback (next; pending)
+
+Use an authorized remote test client with correct public DNS and restricted test firewall access. Connect to XLX153 Module E, transmit a brief identified test message, unkey, and listen for the returned audio. Confirm playback by operator report and review timestamped XLXD logs for the test. Peer connection alone is not proof of playback. Restart/reboot and other protocol tests are separate.
 
 ## Step 9B — HTTPS (planned)
 

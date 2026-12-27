@@ -19,8 +19,8 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 7: XLX153 callsign and assigned interface IPv4 configured; JSON remains disabled.
 - Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
 - Step 8A: native systemd service active/enabled, PID and XML verified, ID databases retrieved. XML and PID permissions tightened to 0644 and service drop-in loaded; restart persistence pending.
-- Step 8B.1: pinned XLXEcho built and installed; Module E service activation and audio verification pending. Echo will be enabled by default and configurable.
-- Echo activation, dashboard, protocol and restart tests are pending.
+- Step 8B.1: pinned XLXEcho built and installed; Module E service activation verified in Step 8B.2; audio verification pending. Echo will be enabled by default and configurable.
+- Echo playback, dashboard, external protocol and restart tests are pending.
 
 ## Documentation
 

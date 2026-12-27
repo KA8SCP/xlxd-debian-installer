@@ -9,7 +9,7 @@
 - Recorded clean XLX153 Debian 13 baseline and successful activation of 2 GiB persistent swap; reboot verification remains pending.
 - Verified Step 2B: Debian package indexes refreshed; no upgrades required, package checks clean, no failed services, and swap remains active.
 - Verified Step 4: cloned and pinned MW0MWZ XLXD 2.7.2, confirmed origin/version/required files and clean working tree.
-- Verified Step 8B.1: pinned narspt/XLXEcho built and installed; binary checksum and library resolution verified; activation pending. Step 8A.1R subsequently verified.
+- Verified Step 8B.1: pinned narspt/XLXEcho built and installed; binary checksum and library resolution verified; activation subsequently verified. Step 8A.1R subsequently verified.
 - Verified Step 8A initial service startup: native systemd, PID/XML, interface binding, disabled JSON, remote ID databases and boot enablement. World-writable XML report corrected in follow-up.
 - Verified Step 8A.1R: initial Echo safety gate stopped without changes because permission drop-in was absent; corrected current XML/PID modes to 0644, created and verified drop-in, and confirmed XLXD active. Restart persistence pending.
 - Verified Step 7: backed up pristine INI and set XLX153 callsign and assigned local interface listen address; JSON disabled and daemon stopped.
@@ -17,7 +17,8 @@
 - Verified Step 5: XLXD compiled successfully using one build job; binary format, SHA-256 and shared-library resolution recorded, no warnings reported by the log scan or tracked source changes.
 - Verified Step 3: build dependencies installed and versioned; package checks clean, no failed units, swap active.
 - Added planned optional Certbot/Let's Encrypt HTTPS for dashboard1, enabled for the pilot, including renewal and firewall acceptance gates.
+- Verified Step 8B.2: native dynamic-user XLXEcho service and separate loopback binding; live Module E interlink confirmed in XML/logs; both services active/enabled, no failed units. Playback and restart tests pending.
 - Added planned standalone XLXEcho echo/parrot support, enabled by default on Module E for fresh installs; documented socket binding and service lifecycle validation.
-- Documented the read-only XLX839 working Echo reference: Module E, separate UDP 10002 socket bindings, active/enabled services and lifecycle configuration; native systemd adaptation and pilot playback still pending.
+- Documented the read-only XLX839 working Echo reference: Module E, separate UDP 10002 socket bindings, active/enabled services and lifecycle configuration; native systemd adaptation subsequently verified, pilot playback still pending.
 - Added installation, firewall, compatibility, testing and development documentation.
 - Preserved the original installer and templates. No revised executable installer, production deployment, or release has been approved.
