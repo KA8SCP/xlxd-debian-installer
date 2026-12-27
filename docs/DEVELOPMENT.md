@@ -22,9 +22,10 @@
 | 4 | Fetch and verify pinned XLXD source; record provenance | Verified |
 | 5 | Build with memory-appropriate parallelism | Verified |
 | 6 | Review and install binary, configuration and required data | Verified |
-| 7 | Configure reflector identity, modules and network settings | Verified; runtime binding pending |
+| 7 | Configure reflector identity, modules and network settings | Verified; runtime binding subsequently observed |
 | 8A | Configure version-specific systemd service; validate startup | Initial startup verified; XML permission follow-up pending |
-| 8B | Install and validate local XLXEcho parrot peer on Module E | Planned; see [Echo](ECHO.md) |
+| 8B.1 | Build and install pinned XLXEcho binary | Verified |
+| 8B.2 | Activate local XLXEcho peer on Module E; validate socket and playback | Pending; see [Echo](ECHO.md) |
 | 9A | Deploy dashboard1, Apache/PHP and XML access | Pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Planned; see [HTTPS](HTTPS.md) |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Pending |

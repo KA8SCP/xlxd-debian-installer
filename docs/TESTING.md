@@ -40,9 +40,11 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Remote ID databases | 304,045 DMR IDs; 8,704 YSF nodes; 21,113 NXDN IDs retrieved from XLX API |
 | Post-start resources | systemd reported 67.1 MiB service memory (peak 67.5 MiB); 583 MiB available RAM; 2 GiB swap active, 256 KiB used |
 | Permission follow-up | Generated XML report mode 0666; tighten to root-owned 0644, check PID file mode, verify persistence across report updates and service restart before dashboard deployment |
+| Step 8B.1 | Verified narspt/XLXEcho commit 8a54cce758cc81ce593822142a32429b07740193; compiled successfully, ELF64 x86-64 PIE, libc resolved; installed 16,968-byte binary mode 0755, root-owned; compared equal with build; XLXD remains active |
+| Echo build SHA-256 | `fdc4357d3e022b36939f4463dbfc2b830072962c471a3904bbab709405d50113` (pilot artifact only) |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 8A initial startup complete; XML permission follow-up, Step 8B and reboot persistence pending.** XLXD is active and enabled. Protocol connections, dashboard and audio tests remain pending.
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1 execution results not yet supplied, Step 8B.2 activation and reboot persistence pending.** XLXD is active and enabled. Protocol connections, dashboard and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -65,6 +67,7 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [ ] Correct and validate generated XML/PID permissions
 - [x] Verify initial daemon startup
 - [ ] Verify daemon stops and restarts cleanly; no unexpected failures
+- [x] Build and verify installed pinned XLXEcho binary
 - [ ] Verify local XLXEcho socket binding, peer on Module E, recorded audio playback, restart/reboot and non-Echo modules unaffected
 - [ ] Verify PID/XML files, permissions and dashboard1 data refresh under web user
 - [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run

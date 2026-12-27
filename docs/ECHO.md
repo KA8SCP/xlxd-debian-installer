@@ -4,7 +4,7 @@ The standard for new fleet installs is Module E. Provide an installer option to 
 
 ## Implementation candidate
 
-Use the existing [narspt/XLXEcho](https://github.com/narspt/XLXEcho) standalone local peer rather than assuming the reflector has an equivalent built-in feature. Initial source-review pin: [8a54cce](https://github.com/narspt/XLXEcho/tree/8a54cce758cc81ce593822142a32429b07740193). No source has been fetched or built on XLX153 yet. Source declares GPL-3.0-or-later; preserve notices and review license requirements before redistribution.
+Use the existing [narspt/XLXEcho](https://github.com/narspt/XLXEcho) standalone local peer rather than assuming the reflector has an equivalent built-in feature. Initial source-review pin: [8a54cce](https://github.com/narspt/XLXEcho/tree/8a54cce758cc81ce593822142a32429b07740193). On 2026-12-27 XLX153 successfully fetched, compiled and installed this exact revision; see [Testing](TESTING.md) for the binary checksum. Echo service activation is pending. Source declares GPL-3.0-or-later; preserve notices and review license requirements before redistribution.
 
 Upstream uses a single C file, built with gcc. The established fleet configuration is:
 
@@ -55,6 +55,10 @@ Use the dependency and binding pattern as the starting point on XLX153, which wi
 The pinned [XLXEcho source](https://github.com/narspt/XLXEcho/blob/8a54cce758cc81ce593822142a32429b07740193/xlxecho.c) binds UDP 10002 to the supplied listen address. The pinned XLXD 2.7.2 [UDP socket code](https://github.com/MW0MWZ/xlxd/blob/f1169095d2b6358179ef953b58876b20b23d1d7f/src/cudpsocket.cpp) binds sockets to the configured reflector listen address without an evident reuse option. A wildcard reflector bind (`LISTEN_IP=0.0.0.0`) can conflict with Echo's loopback socket. Review this at Step 7 before starting either service. Test binding XLXD to the actual local interface IPv4 address (the private NIC address on NATed cloud instances, not the public NAT address) and Echo to loopback; check protocol and CallingHome behavior before accepting that layout. No additional public firewall port is required for local Echo.
 
 XLXEcho advertises XLX protocol version 2.5.0 and handles 27/45-byte DV frames. Do not infer M17 or P25 codec echo support from normal XLXD support; test each intended mode separately. Keep the standard D-Star echo test as the first gate.
+
+## Planned pilot service adaptation
+
+Keep the verified XLX839 lifecycle pattern (`After`, `BindsTo`, `WantedBy` for both multi-user.target and xlxd.service), but test a dedicated dynamic user (`DynamicUser=yes`, `User=xlxecho`), journal logging and five-second restart delay. The reviewed program only binds an unprivileged UDP port and uses in-memory recording, so root and a writable log file are unnecessary. This is a proposed hardening adaptation, not a change to the XLX839 reference. Start and confirm the loopback listener before adding the single pilot interlink entry; live reload runs every 30 seconds and peer retry every 5 seconds in the pinned XLXD source. Verify peer in the XML report and logs, then enable the service if successful. No additional public port is needed.
 
 ## Acceptance tests (pending)
 

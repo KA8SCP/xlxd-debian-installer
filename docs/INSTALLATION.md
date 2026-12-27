@@ -1,6 +1,6 @@
 # Staged clean installation
 
-**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6, 7 and 8A have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
+**Work in progress. Stages 1, 2A, 2B, 3, 4, 5, 6, 7, 8A and 8B.1 have been performed on the pilot.** Do not execute the old automated installer for this workflow. Later stages will be documented as they are validated.
 
 ## Prerequisites
 
@@ -149,9 +149,13 @@ Review the pinned upstream unit at `scripts/xlxd.service`. It uses `Type=forking
 
 Initial native startup succeeded on XLX153: PID file matched systemd MainPID, the configured local interface had the expected protocol listeners, the JSON port had no listener, and XML reported 2.7.2. All three remote ID databases loaded. Enabled at boot; restart/reboot and protocol audio tests remain pending. The generated XML report was mode 0666; this is unnecessarily writable by other local users. The pinned daemon calls umask(0) after forking and rewrites XML using a truncating stream. Plan to tighten the existing report file to root-owned 0644 and ensure it is precreated with that mode by the service at startup; check PID-file permissions and verify persistence before accepting the fix. Preserve the upstream unit and use a version-specific drop-in, not a source edit.
 
-## Step 8B — Echo/parrot (planned)
+## Step 8B.1 — Build and install Echo/parrot (verified)
 
-Once the version-specific XLXD network binding and service have been designed and tested, follow the [Echo plan](ECHO.md) for the local XLXEcho peer. Module E is the default for new installs. Review the shared UDP 10002 socket before choosing the reflector's INI listen address at Step 7. Do not add a second public listener for Echo.
+The pilot cloned narspt/XLXEcho to `/usr/local/src/XLXEcho`, verified commit `8a54cce758cc81ce593822142a32429b07740193`, built with `gcc -o xlxecho xlxecho.c`, verified ELF64 PIE and linked libraries, and installed `/xlxd/xlxecho` with mode 0755 and root ownership. The installed binary equals the build artifact; XLXD remained active.
+
+## Step 8B.2 — Echo service and Module E interlink (next; pending)
+
+First recheck Step 8A.1 completion (no execution output has been supplied yet). Follow the [Echo plan](ECHO.md) for the local peer, and confirm the interface-specific XLXD socket leaves loopback UDP 10002 available. Proposed service retains XLX839 lifecycle dependencies, but uses a dedicated dynamic unprivileged service user and systemd journal because the pinned program needs neither root nor write access to files. Test that adaptation; do not silently add a peer to an existing interlink configuration. Start Echo locally and verify the socket before adding `ECHO 127.0.0.1 E`. Wait for live interlink reload and verify peer/Module E in logs and report before enabling at boot. Perform actual D-Star audio playback and validate restart behavior in later tests.
 
 ## Step 9B — HTTPS (planned)
 
