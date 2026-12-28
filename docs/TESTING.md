@@ -55,7 +55,10 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 9B | Certbot 4.0.0; Let's Encrypt certificate issued/deployed, expiry 2027-03-27; Apache syntax passed, TCP 443 listening, local HTTPS dashboard rendered with certificate verification, renewal timer scheduled, dry run succeeded; all five checked services/timers active. External HTTPS and reboot pending. |
 | Step 10 (partial) | Two remote XLX peer attempts received on Modules A and F; Gatekeeper denied unconfigured peers. No interlinks changed. Authorized remote links and audio pending. |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome local configuration and periodic trigger verified; prior registration key restored after stale directory observation; directory recheck and restart/reboot persistence pending.** All three services are active and enabled. Public HTTP verified by operator; Step 9B local HTTPS and renewal simulation verified. Remote XLX packet ingress observed; authorized links, public HTTPS, CallingHome URL update and audio tests remain pending.
+| Step 9B.2 | HTTPS advertised URL set in dashboard config; protected backup; PHP and Apache syntax passed; reload and local forced request succeeded; state files 0600, all five checked units active, no failures. |
+| Step 9C | At 19:20 EST, central record still had old comment and 13:47:52 last contact; no public IP field. Timer active with successful local service result. Registration acceptance remains unverified. |
+
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome local configuration and periodic trigger verified; prior registration key restored after stale directory observation; directory recheck still stale and restart/reboot persistence pending.** All three services are active and enabled. Public HTTP verified by operator; Step 9B local HTTPS and renewal simulation verified. Remote XLX packet ingress observed; authorized links, public HTTPS, central CallingHome acceptance and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -88,7 +91,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Verify public HTTP dashboard render
 - [ ] Verify dashboard refresh behavior and public HTTPS from a remote client
 - [x] Issue trusted HTTPS certificate, test local dashboard over HTTPS, verify Certbot renewal schedule and dry run
-- [ ] Evaluate redirects against monitors before changing HTTP behavior; verify HTTPS CallingHome advertisement
+- [x] Update local CallingHome advertised URL to HTTPS and verify local HTTPS request
+- [ ] Evaluate redirects against monitors before changing HTTP behavior; verify central registration acceptance
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override
 - [ ] Test installer CallingHome identity prompt: new key, existing key recovery, preserve present key, malformed/mismatch rejection, defer choice, protected-file automation and no secret disclosure; verify actual API acceptance separately
 - [ ] Verify each enabled protocol using an actual remote link and bidirectional audio test

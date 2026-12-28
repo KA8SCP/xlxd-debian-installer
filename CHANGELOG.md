@@ -4,6 +4,10 @@
 
 ### 2026-12-27
 
+- Verified Step 9B.2: local CallingHome HTTPS advertisement, protected config backup, syntax tests, local HTTPS trigger and state permissions; no failed units.
+- Step 9C: central record remained stale despite successful local timer invocation; pinned dashboard code does not validate upstream response body or propagate result to the HTTP client. Preserve registration key and investigate without exposing it.
+- Operator selected exclusive local Echo Module E and approved historical Module C and Module F (DVBot) interlinks for later restoration; installer import/review requirements noted.
+
 - Verified Step 9B: Certbot 4.0.0 issued and deployed trusted HTTPS certificate; Apache syntax, local TLS dashboard, scheduled renewal and renewal dry run succeeded. Public HTTPS, advertised URL and reboot checks pending.
 - Observed remote XLX connection attempts on Modules A and F; Gatekeeper refused unconfigured peers as expected. This is inbound reachability evidence only; no peers automatically added.
 

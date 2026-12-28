@@ -32,7 +32,8 @@
 | 9A.2 | Configure CallingHome | Local configuration and state verified; registration unverified |
 | 9A.3 | Establish periodic CallingHome trigger | Verified initial service and timer state |
 | 9A.4 | Independently verify directory registration | Original key restored; directory recheck pending |
-| 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Local TLS and renewal dry run verified; external HTTPS and advertised URL recheck pending; see [HTTPS](HTTPS.md) |
+| 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Local TLS, renewal dry run and local advertised URL update verified; external HTTPS pending; see [HTTPS](HTTPS.md) |
+| 9C | Recheck central directory after key restoration and HTTPS advertisement | Record unchanged at 19:20 EST; investigate outbound registration separately |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Incoming remote XLX requests observed; Gatekeeper denied unconfigured peers; authorized links and audio pending |
 | 11 | Verify restart/reboot, persistence and log handling | Pending |
 | 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |
