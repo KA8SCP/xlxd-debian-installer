@@ -29,7 +29,8 @@
 | 8B.3 | Verify D-Star Echo audio playback | Deferred by operator until directory/address propagation |
 | 9A.1 | Deploy dashboard1, Apache/PHP and XML access | Local HTTP verified |
 | 9A.2 | Configure CallingHome | Local configuration and state verified; registration unverified |
-| 9A.3 | Establish periodic trigger and independently verify directory registration | Next |
+| 9A.3 | Establish periodic CallingHome trigger | Verified initial service and timer state |
+| 9A.4 | Independently verify directory registration | Existing listing still stale; investigating |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Planned; see [HTTPS](HTTPS.md) |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Pending |
 | 11 | Verify restart/reboot, persistence and log handling | Pending |

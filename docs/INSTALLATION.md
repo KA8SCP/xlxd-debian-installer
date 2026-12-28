@@ -185,9 +185,15 @@ The hotspot's four XLX153 alias records contained an address differing from the 
 
 Pilot configured Active=true, 600-second PushDelay, USA, public HTTP dashboard URL, generic reflector comment, blank OverrideIPAddress, and Module E label. The protected state directory is `/var/lib/xlxd-dashboard`, mode 0700 and owned by www-data. Both invalid `@chmod($HashFile, 0777);` statements in the deployed index.php were replaced with explicit 0600 permissions for the configured hash file and last-call file respectively. The original config and index were backed up outside the web root; the source checkout was not edited. PHP lint passed. Initial request did not create state, but the retry after 51 seconds returned HTTP 200 and generated both state files with mode 0600; effective config confirmed, Apache error log showed no reported CallingHome failures. Cause of first missing state files is unconfirmed. Never regenerate an existing hash or display it.
 
-## Step 9A.3 — Periodic CallingHome and directory verification (next; pending)
+## Step 9A.3 — Periodic CallingHome (verified initial scheduling)
 
 Use a systemd one-shot service and timer to request the local dashboard every five minutes, leaving the upstream 600-second push limiter intact (no forced registration on every timer tick). Configure local host resolution for HTTP and later HTTPS; do not bypass TLS verification. Verify timer scheduling and a successful local request, then independently inspect the XLX directory record and last contact/address if exposed. The dashboard writes the timestamp before attempting the outbound API request, so neither local HTTP 200 nor the timestamp alone proves accepted registration. Check directory/host propagation separately.
+
+The pilot installed `xlxd-callinghome.service` and `xlxd-callinghome.timer`. The one-shot local request returned Result=success / ExecMainStatus=0; timer is active/enabled and scheduled every five minutes. It requests the dashboard without forced registration and resolves the configured FQDN to loopback for HTTP and HTTPS. It must still be checked after reboot and after HTTPS migration. The operator also confirmed the public HTTP dashboard rendered in a browser.
+
+## Step 9A.4 — Public directory verification (stale record)
+
+The XLX API returned an existing XLX153 record with the former HTTPS URL/comment and lastcontact epoch 1798397272 (2026-12-27 13:47:52 EST), several hours before the new pilot startup. No IP field was exposed by the returned directory record. At the time of the check, the new CallingHome configuration was not reflected centrally. Investigate API response and prior registration hash ownership without exposing or recreating the hash; coordinate recovery with the upstream registry operator if necessary. Do not equate successful local HTTP request with accepted registration or claim propagation.
 
 ## Step 9B — HTTPS (planned)
 

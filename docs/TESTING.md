@@ -47,9 +47,11 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 9A.1 | Apache 2.4.72, PHP 8.4.29, dashboard1 installed; all PHP syntax checks clean; Apache config test passed; XML and PID readable by www-data; local HTTP title XLX153 and versions 2.7.2/2.4.7 verified |
 | Web status | Apache, XLXD and XLXEcho active/enabled; inspected Apache error log empty; no failed units; external HTTP and registration pending |
 | Step 9A.2/R | CallingHome Active=true, blank IP override, 600 sec PushDelay, USA and configured public dashboard URL; protected www-data state directory 0700. Two bad permission statements in deployed index.php corrected to 0600; backups made, PHP lint passed. Initial request did not generate state; retry HTTP 200 with correct title, both state files generated 0600, no reported CallingHome errors. Directory acceptance not yet verified. |
+| Step 9A.3 | CallingHome one-shot service test returned result success/exit 0; five-minute systemd timer active/enabled, next run listed. Public dashboard renders on operator browser (HTTP). |
+| Step 9A.4 | XLX153 existing registry entry returned former HTTPS URL and former comment, lastcontact 2026-12-27 13:47:52 EST, several hours before new pilot startup; no IP field returned. New registration unconfirmed, investigate. |
 | Firewall | Cloud rules reported configured; external connectivity not verified |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome local configuration verified; periodic trigger, public directory acceptance and restart/reboot persistence pending.** All three services are active and enabled. External protocol, public dashboard and audio tests remain pending.
+**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome local configuration and periodic trigger verified; public directory record stale; restart/reboot persistence pending.** All three services are active and enabled. Public dashboard HTTP verified by operator; external reflector protocol, HTTPS and audio tests remain pending.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -79,7 +81,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Verify local XLXEcho socket binding and peer on Module E
 - [ ] Verify recorded audio playback, restart/reboot and non-Echo modules unaffected
 - [x] Verify PID/XML read access and dashboard1 initial local HTTP render under web user
-- [ ] Verify dashboard refresh behavior and public HTTP/HTTPS
+- [x] Verify public HTTP dashboard render
+- [ ] Verify dashboard refresh behavior and HTTPS
 - [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override
 - [ ] Verify each enabled protocol using an actual remote link and bidirectional audio test
