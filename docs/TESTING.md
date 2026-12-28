@@ -86,6 +86,7 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [ ] Verify dashboard refresh behavior and HTTPS
 - [ ] Issue trusted HTTPS certificate, test dashboard over HTTPS, evaluate redirects against monitors, verify Certbot renewal timer and dry run
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override
+- [ ] Test installer CallingHome identity prompt: new key, existing key recovery, preserve present key, malformed/mismatch rejection, defer choice, protected-file automation and no secret disclosure; verify actual API acceptance separately
 - [ ] Verify each enabled protocol using an actual remote link and bidirectional audio test
 - [ ] Validate peering and optional AMBE transcoding separately, as applicable
 - [ ] Verify allowed and disallowed network exposure, including optional services

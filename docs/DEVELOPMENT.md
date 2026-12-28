@@ -9,6 +9,7 @@
 - Clean Debian 13 x86-64 first; Debian 12 and other architectures require their own validation.
 - Install `dashboard1` only. Include configurable Let's Encrypt HTTPS using Debian's Certbot Apache plugin; enable it on XLX153. Optional remote or local AMBE transcoding is a separate test case.
 - Include the existing standalone narspt/XLXEcho local peer, enabled by default on Module E for new installs; allow module override or disabling. Preserve existing assignments if a future migration workflow is developed.
+- Interactive CallingHome setup must ask whether registration is new, existing/rebuild, or deferred. For existing ID, request the key with hidden input and confirmation, validate pinned-format syntax, preserve existing key by default, and verify ownership/acceptance through directory registration (format alone is not proof). For unattended installs, accept a protected key-file path rather than a command-line secret. Never register a known existing identity with a newly generated key without deliberate operator approval.
 - Existing-fleet upgrades and migrations are outside this clean-install test project. Support secure recovery of an operator-provided existing CallingHome key for a rebuilt reflector; never automatically overwrite an existing key, including during any future upgrade path.
 
 ## Milestones
