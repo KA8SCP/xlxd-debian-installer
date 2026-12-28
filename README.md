@@ -18,10 +18,10 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 6: binary and all five default configuration files installed and verified; daemon remains stopped.
 - Step 7: XLX153 callsign and assigned interface IPv4 configured; JSON remains disabled.
 - Step 9A.1: Apache/PHP and dashboard1 HTTP working locally and confirmed externally; versions verified. Public IPv4 agrees with hotspot DNS; CallingHome enabled; protected state generated on retry, periodic trigger verified; prior registration key restored; directory acceptance is unverified.
-- Planned Step 9B: optional Let's Encrypt TLS certificate via Certbot for dashboard1, enabled for the XLX153 pilot.
+- Step 9B: Certbot 4.0.0 issued and deployed a trusted Let's Encrypt certificate; local HTTPS and simulated renewal verified. Public HTTPS browser check, CallingHome HTTPS advertisement and directory recheck remain pending.
 - Step 8A: native systemd service active/enabled, PID and XML verified, ID databases retrieved. XML and PID permissions tightened to 0644 and service drop-in loaded; restart persistence pending.
 - Step 8B.1: pinned XLXEcho built and installed; Module E service activation verified in Step 8B.2; audio verification pending. Echo will be enabled by default and configurable.
-- Echo playback deferred while dashboard1 and CallingHome are prioritized; hotspot host records currently point to a different address than DNS. External protocol and restart tests remain pending.
+- Echo playback deferred while dashboard1 and CallingHome are prioritized; hotspot host records currently point to a different address than DNS. Incoming remote XLX peer requests reached UDP 10002 and were denied by Gatekeeper as expected with the Echo-only interlink configuration. Authorized remote links, audio and restart tests remain pending.
 
 ## Documentation
 
@@ -30,7 +30,7 @@ The original installer and templates remain unchanged on this branch. **Do not r
 | [Development plan](docs/DEVELOPMENT.md) | Scope, milestones and release gates |
 | [Installation](docs/INSTALLATION.md) | Reproducible staged installation and current stopping point |
 | [Echo / Parrot](docs/ECHO.md) | Planned Module E echo peer and service validation |
-| [HTTPS / Certbot](docs/HTTPS.md) | Planned dashboard certificate and renewal workflow |
+| [HTTPS / Certbot](docs/HTTPS.md) | Dashboard certificate and renewal workflow |
 | [Firewall](docs/FIREWALL.md) | Upstream port reference and exposure policy |
 | [Compatibility](docs/COMPATIBILITY.md) | Version-specific differences and test matrix |
 | [Testing](docs/TESTING.md) | Pilot evidence and acceptance checklist |

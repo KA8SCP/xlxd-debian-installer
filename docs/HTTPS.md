@@ -1,6 +1,6 @@
-# HTTPS for dashboard1 — proposed Step 9B
+# HTTPS for dashboard1 — Step 9B
 
-Requested for the XLX153 pilot on 2026-12-27. This is a planned feature, not a completed certificate installation. Make HTTPS configurable in the revised installer, using the operator-provided public FQDN and ACME contact email rather than hard-coded values. Require explicit agreement to the ACME terms; do not commit personal contact details, credentials, private keys or certificate account material.
+Requested for the XLX153 pilot on 2026-12-27. The initial manual certificate installation passed on the XLX153 pilot; executable installer integration is pending. Make HTTPS configurable in the revised installer, using the operator-provided public FQDN and ACME contact email rather than hard-coded values. Require explicit agreement to the ACME terms; do not commit personal contact details, credentials, private keys or certificate account material.
 
 ## Prerequisites
 
@@ -15,7 +15,11 @@ Use Debian packages `certbot` and `python3-certbot-apache`. Verify availability 
 
 Certbot's renewal mechanism and Apache configuration must be checked rather than assumed. Do not weaken certificate permissions or TLS verification. Retain TCP 80 for HTTP-01 even if redirecting visitors to HTTPS.
 
-## Acceptance (pending)
+## Pilot results — 2026-12-27
+
+Certbot 4.0.0 issued an ECDSA certificate for the configured FQDN, expiring 2027-03-27, and deployed the Apache SSL virtual host. Apache syntax passed, TCP 443 was listening, the local dashboard request verified the certificate and rendered its title, `certbot.timer` was scheduled, and all simulated renewals succeeded. No HTTP redirect was enforced at this stage to preserve existing monitoring compatibility. Public HTTPS access, dashboard CallingHome URL migration, monitoring compatibility and reboot persistence remain to be validated.
+
+## Acceptance (remaining checks)
 
 - Apache config test succeeds before and after certificate installation.
 - Certificate subject alternative name matches configured FQDN; trusted chain and expiry verified externally without bypassing certificate verification.

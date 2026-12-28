@@ -4,6 +4,9 @@
 
 ### 2026-12-27
 
+- Verified Step 9B: Certbot 4.0.0 issued and deployed trusted HTTPS certificate; Apache syntax, local TLS dashboard, scheduled renewal and renewal dry run succeeded. Public HTTPS, advertised URL and reboot checks pending.
+- Observed remote XLX connection attempts on Modules A and F; Gatekeeper refused unconfigured peers as expected. This is inbound reachability evidence only; no peers automatically added.
+
 - Established the modernization workstream in KA8SCP's fork of the N5AMD Debian installer.
 - Documented the target MW0MWZ XLXD 2.7.2 candidate and separate planned 2.8.x validation; dashboard1 only.
 - Recorded clean XLX153 Debian 13 baseline and successful activation of 2 GiB persistent swap; reboot verification remains pending.

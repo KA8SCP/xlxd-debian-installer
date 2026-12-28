@@ -203,9 +203,13 @@ The operator located the prior XLX153 CallingHome key. The new generated file wa
 
 Before enabling CallingHome or making the first registration request, ask the operator to select: (1) new reflector registration; generate a new key only if none exists, (2) restore existing reflector registration; prompt for the known key with echo disabled and confirm it, or accept a protected key file, or (3) defer CallingHome configuration, keeping it disabled. If a key is already present, preserve it unless the operator explicitly authorizes replacement and a protected backup is made. Existing-key input for the pinned format must be exactly 16 alphanumeric characters; confirm that the key belongs to the chosen reflector with the operator. Format validation cannot prove API acceptance; independently verify directory response and registration after initial contact. For automation, prefer a protected key-file path, never raw key in arguments, logs or environment dumps. Install the state file atomically with mode 0600 owned by www-data in the private state directory. On invalid, missing or mismatched confirmation, reprompt or leave CallingHome disabled; never silently generate a replacement. Initial implementation and installer tests are pending.
 
-## Step 9B — HTTPS (planned)
+## Step 9B — HTTPS (issuance and local verification passed)
 
-After the Apache dashboard1 HTTP virtual host works, follow the [HTTPS plan](HTTPS.md) to obtain a trusted certificate and verify automatic renewal. HTTPS is requested for the XLX153 pilot and will be a configurable installer feature.
+After the Apache dashboard1 HTTP virtual host works, follow the [HTTPS plan](HTTPS.md) to obtain a trusted certificate and verify automatic renewal. HTTPS is a configurable installer feature planned for implementation. On the pilot, Certbot 4.0.0 installed a Let's Encrypt certificate using the Apache plugin without enforcing a redirect. Apache syntax passed, TCP 443 listened, a hostname-verified local HTTPS request rendered the dashboard, certbot.timer was scheduled, and `certbot renew --dry-run` succeeded. Certificate expiry is 2027-03-27. Public HTTPS validation, HTTPS CallingHome advertisement, central directory recheck and reboot persistence remain pending.
+
+## Step 10 — Initial remote peer evidence
+
+Two remote XLX peers requested Modules A and F. The reflector logged Gatekeeper denials, consistent with its current Echo-only interlink list. This establishes inbound XLX packet reachability from those peers, not successful authorized links, other protocol reachability or audio. Restore only operator-approved interlinks with matching remote configuration; do not disable Gatekeeper or automatically import peers on clean installs.
 
 ## Later stages
 
