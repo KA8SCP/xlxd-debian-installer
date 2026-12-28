@@ -2,6 +2,10 @@
 
 ## Unreleased — development/xlxd-2.7-2.8
 
+### 2026-12-28
+
+- Identified dashboard1 `ContactEmail` placeholder on pilot and documented public support email prompt, independently of ACME email and CallingHome comment; documented advanced INI configuration and standard port preservation. Pilot correction pending verification.
+
 ### 2026-12-27
 
 - Steps 11A and 11B.1–3 passed: controlled restart and full reboot confirmed, automatic startup/reconnection of Echo E and authorized Module F interlink, unchanged configuration and CallingHome key checksums, persistent 2 GiB swap, correct runtime/state permissions, verified local HTTPS, active/enabled services and timers, no failed units. Core manual pilot installation/lifecycle validation complete. Installer implementation, separate clean-VM test, central registration, public HTTPS and audio tests remain pending.

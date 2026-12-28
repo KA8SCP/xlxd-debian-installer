@@ -46,3 +46,5 @@ Preserve evidence at each stage and stop when a check fails. Record exact comman
 Never publish passwords, API keys, cloud identifiers, machine identifiers, private IPs, SSH material or unredacted production logs. Record only non-sensitive test observations.
 
 Before release, review later upstream security and stability fixes, reconcile version-specific upstream requirements, obtain licensing clarity, and pass the acceptance checklist. Do not tag a release or merge to master until the maintainer approves.
+
+Installer configuration review (2026-12-28): collect public dashboard support email separately from Certbot contact; validate dashboard metadata and optional module labels. Preserve the complete pinned INI template, standard port defaults, restart/live reload semantics and JSON-off security defaults; provide advanced options separately and report the effective listener/firewall checklist. Do not assume IPv6 reflector support from dual-stack Apache or cloud networking.
