@@ -195,6 +195,10 @@ The pilot installed `xlxd-callinghome.service` and `xlxd-callinghome.timer`. The
 
 The XLX API returned an existing XLX153 record with the former HTTPS URL/comment and lastcontact epoch 1798397272 (2026-12-27 13:47:52 EST), several hours before the new pilot startup. No IP field was exposed by the returned directory record. At the time of the check, the new CallingHome configuration was not reflected centrally. Investigate API response and prior registration hash ownership without exposing or recreating the hash; coordinate recovery with the upstream registry operator if necessary. Do not equate successful local HTTP request with accepted registration or claim propagation.
 
+## Step 9A.4R — Restore existing directory identity (local restore verified)
+
+The operator located the prior XLX153 CallingHome key. The new generated file was backed up outside the web root, mode 0600; the original 16-character alphanumeric key was entered privately with echo disabled, written to a protected temporary file, PHP linted, and atomically installed as `/var/lib/xlxd-dashboard/callinghome.php` owned by www-data mode 0600. A forced local CallingHome request returned successfully and the timer remained active. No key was displayed or committed. Directory acceptance and vendor propagation remain unverified; the operator reports that new-key propagation has previously taken up to 24 hours. Preserve keys across upgrades/rebuilds, offer an explicit recovery option, and never silently create or replace an existing registered key. Securely back up the key separately from the public repository.
+
 ## Step 9B — HTTPS (planned)
 
 After the Apache dashboard1 HTTP virtual host works, follow the [HTTPS plan](HTTPS.md) to obtain a trusted certificate and verify automatic renewal. HTTPS is requested for the XLX153 pilot and will be a configurable installer feature.

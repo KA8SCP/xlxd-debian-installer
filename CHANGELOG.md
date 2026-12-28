@@ -18,6 +18,7 @@
 - Verified Step 3: build dependencies installed and versioned; package checks clean, no failed units, swap active.
 - Deferred live Echo playback at operator request; prioritized dashboard1/CallingHome and directory propagation after hotspot host-record/DNS address discrepancy.
 - Verified Step 9A.1: Apache 2.4.72, PHP 8.4.29 and dashboard1 2.4.7 local HTTP render; PHP and Apache syntax, XML/PID access and service state passed. Public IPv4 agrees with hotspot DNS; registration pending.
+- Verified Step 9A.4R local restoration of operator-provided original CallingHome key; generated key backed up, protected atomic replacement and local trigger succeeded. Preserve existing key as installer requirement; directory acceptance pending.
 - Verified Step 9A.3: local CallingHome service and timer active/enabled; public HTTP dashboard rendered. Step 9A.4 registry entry still stale (previous URL/comment and last contact), registration investigation pending.
 - Verified Step 9A.2/R local CallingHome configuration and state generation after retry; protected registration files, corrected two deployed dashboard permission statements and preserved upstream source. Directory acceptance remains unverified.
 - Added planned optional Certbot/Let's Encrypt HTTPS for dashboard1, enabled for the pilot, including renewal and firewall acceptance gates.

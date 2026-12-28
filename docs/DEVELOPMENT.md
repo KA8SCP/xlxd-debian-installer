@@ -9,7 +9,7 @@
 - Clean Debian 13 x86-64 first; Debian 12 and other architectures require their own validation.
 - Install `dashboard1` only. Include configurable Let's Encrypt HTTPS using Debian's Certbot Apache plugin; enable it on XLX153. Optional remote or local AMBE transcoding is a separate test case.
 - Include the existing standalone narspt/XLXEcho local peer, enabled by default on Module E for new installs; allow module override or disabling. Preserve existing assignments if a future migration workflow is developed.
-- Existing-fleet upgrades and migrations are outside this clean-install test project.
+- Existing-fleet upgrades and migrations are outside this clean-install test project. Support secure recovery of an operator-provided existing CallingHome key for a rebuilt reflector; never automatically overwrite an existing key, including during any future upgrade path.
 
 ## Milestones
 
@@ -30,7 +30,7 @@
 | 9A.1 | Deploy dashboard1, Apache/PHP and XML access | Local HTTP verified |
 | 9A.2 | Configure CallingHome | Local configuration and state verified; registration unverified |
 | 9A.3 | Establish periodic CallingHome trigger | Verified initial service and timer state |
-| 9A.4 | Independently verify directory registration | Existing listing still stale; investigating |
+| 9A.4 | Independently verify directory registration | Original key restored; directory recheck pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Planned; see [HTTPS](HTTPS.md) |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Pending |
 | 11 | Verify restart/reboot, persistence and log handling | Pending |
