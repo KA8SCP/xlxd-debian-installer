@@ -39,7 +39,7 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Runtime | XLXD 2.7.2 XML report present; protocol sockets bound to assigned IPv4, JSON UDP 10001 absent, local transcoder client bound to 127.0.0.2:10100 (not proof that AMBEd is running) |
 | Remote ID databases | 304,045 DMR IDs; 8,704 YSF nodes; 21,113 NXDN IDs retrieved from XLX API |
 | Post-start resources | systemd reported 67.1 MiB service memory (peak 67.5 MiB); 583 MiB available RAM; 2 GiB swap active, 256 KiB used |
-| Step 8A.1R permission follow-up | Initial XML mode 0666, PID 0644. Both root-owned; corrected to 0644; missing systemd drop-in created and loaded; both modes verified after 12-second wait; XLXD remains active. Restart/reboot persistence untested. |
+| Step 8A.1R permission follow-up | Initial XML mode 0666, PID 0644. Both root-owned; corrected to 0644; missing systemd drop-in created and loaded; both modes verified after 12-second wait; XLXD remains active. Restart/reboot persistence subsequently verified in Step 11. |
 | Step 8B.1 | Verified narspt/XLXEcho commit 8a54cce758cc81ce593822142a32429b07740193; compiled successfully, ELF64 x86-64 PIE, libc resolved; installed 16,968-byte binary mode 0755, root-owned; compared equal with build; XLXD remains active |
 | Echo build SHA-256 | `fdc4357d3e022b36939f4463dbfc2b830072962c471a3904bbab709405d50113` (pilot artifact only) |
 | Step 8B.2 | Native XLXEcho systemd unit validated; dynamic non-root UID observed; both services active and enabled; no failed units |
@@ -61,7 +61,10 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 9C.1 | API DNS, PHP public directory retrieval under www-data, allow_url_fopen, protected files and active/enabled timer verified; no matching CallingHome connection errors. Central POST acceptance still unconfirmed; operator elected to wait. |
 | Step 10A | Backed up interlink configuration and added only approved peers; Gatekeeper automatically reloaded three entries after about 26 seconds, authorized Module F peer acknowledged and appeared in XML, local Echo on E retained. Module C peer did not acknowledge within 60-second observation window. Five units active, no failures. |
 
-**Current stopping point: Step 8A initial startup and Step 8B.1 build/install complete; Step 8A.1R verified at runtime; Step 8B.2 activation verified; Step 8B.3 playback deferred, dashboard HTTP verified locally; CallingHome local configuration and periodic trigger verified; prior registration key restored after stale directory observation; directory recheck still stale and restart/reboot persistence pending.** All three services are active and enabled. Public HTTP verified by operator; Step 9B local HTTPS and renewal simulation verified. Remote XLX packet ingress observed; Module F authorized link established, Echo retained; Module C link acknowledgment, public HTTPS, central CallingHome acceptance and audio tests remain pending.
+| Step 11A | Controlled restart passed; new XLXD main PID, Echo automatically restarted, zero unexpected restarts, E/F peers recovered within eight seconds, XML/PID 0644 and registration files 0600, separate UDP 10002 bindings and no UDP 10001 listener; local HTTPS verified; no failed units. |
+| Step 11B.1–3 | Full reboot verified at 19:33 EST: changed boot ID, unchanged private checksums for INI/interlink/dashboard config/registration key, 2 GiB swap active, five units active and enabled, XML/PID 0644 and registration files 0600, E/F reconnected, local HTTPS working and both timers scheduled, zero failed units; about 595 MiB available RAM and zero swap used. |
+
+**Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration was still stale at last check; public HTTPS browser validation, vendor host-list propagation, Module C acknowledgment, all end-to-end audio tests, longer-term log review and release/security/license gates remain open.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -76,7 +79,7 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Capture clean OS baseline
 - [x] Configure and activate swap
 - [x] Complete package updates and verify OS health
-- [ ] Verify swap persistence following reboot
+- [x] Verify swap persistence following reboot
 - [x] Install and record reflector build dependencies
 - [x] Verify and record checked-out upstream revision
 - [x] Compile and verify source version, binary format and required runtime libraries
@@ -84,12 +87,13 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Verify INI configuration changes and permissions
 - [x] Validate native systemd unit and initial startup without exposing secrets
 - [x] Correct and validate generated XML/PID permissions during runtime
-- [ ] Verify generated XML/PID permissions after service restart and reboot
+- [x] Verify generated XML/PID permissions after service restart and reboot
 - [x] Verify initial daemon startup
-- [ ] Verify daemon stops and restarts cleanly; no unexpected failures
+- [x] Verify daemon stops and restarts cleanly; no unexpected failures
 - [x] Build and verify installed pinned XLXEcho binary
 - [x] Verify local XLXEcho socket binding and peer on Module E
-- [ ] Verify recorded audio playback, restart/reboot and non-Echo modules unaffected
+- [x] Verify Echo service and local peer recover after XLXD restart and reboot; authorized Module F peer also recovered
+- [ ] Verify recorded audio playback and non-Echo modules unaffected during audio testing
 - [x] Verify PID/XML read access and dashboard1 initial local HTTP render under web user
 - [x] Verify public HTTP dashboard render
 - [ ] Verify dashboard refresh behavior and public HTTPS from a remote client
@@ -101,7 +105,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [ ] Verify each enabled protocol using an actual remote link and bidirectional audio test
 - [ ] Validate peering and optional AMBE transcoding separately, as applicable
 - [ ] Verify allowed and disallowed network exposure, including optional services
-- [ ] Verify restart and reboot behavior, logs, runtime files and swap persistence
+- [x] Verify restart/reboot behavior, runtime files, protected configuration/key integrity, timers and swap persistence
+- [ ] Review longer-term logging and rotation
 - [ ] Test revised installer on another clean VM; check guarded reruns and failure recovery
 - [ ] Evaluate 2.8.x separately and record any unsupported paths
 - [ ] Obtain review of installer licensing and release documentation

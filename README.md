@@ -10,7 +10,7 @@ The original installer and templates remain unchanged on this branch. **Do not r
 
 - XLX153 is the clean-install pilot, separate from the existing production fleet.
 - Step 1: clean Debian 13 baseline verified.
-- Step 2A: 2 GiB persistent swap configured and active; reboot verification pending.
+- Step 2A: 2 GiB persistent swap configured and verified after reboot.
 - Step 2B: operating-system package preparation verified; no upgrades required.
 - Step 3: build dependencies verified.
 - Step 4: exact MW0MWZ XLXD 2.7.2 revision checked out and verified.
@@ -19,9 +19,9 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 7: XLX153 callsign and assigned interface IPv4 configured; JSON remains disabled.
 - Step 9A.1: Apache/PHP and dashboard1 HTTP working locally and confirmed externally; versions verified. Public IPv4 agrees with hotspot DNS; CallingHome enabled; protected state generated on retry, periodic trigger verified; prior registration key restored; directory acceptance is unverified.
 - Step 9B: Certbot 4.0.0 issued and deployed a trusted Let's Encrypt certificate; local HTTPS and simulated renewal verified. Step 9B.2 updated the local CallingHome URL to HTTPS; Step 9C still returned the old directory last contact and comment. Public HTTPS browser check and accepted registration remain pending.
-- Step 8A: native systemd service active/enabled, PID and XML verified, ID databases retrieved. XML and PID permissions tightened to 0644 and service drop-in loaded; restart persistence pending.
+- Step 8A: native systemd service active/enabled, PID and XML verified, ID databases retrieved. XML and PID permissions tightened to 0644 and service drop-in verified after restart and reboot.
 - Step 8B.1: pinned XLXEcho built and installed; Module E service activation verified in Step 8B.2; audio verification pending. Echo will be enabled by default and configurable.
-- Echo playback deferred while dashboard1 and CallingHome are prioritized; hotspot host records currently point to a different address than DNS. Incoming remote XLX peer requests reached UDP 10002 and were denied by Gatekeeper as expected with the Echo-only interlink configuration. The operator-approved XLX839 Module F link was established after a live reload; Module E Echo stayed linked. The configured Module C peer did not acknowledge within the test window. Audio and restart tests remain pending.
+- Echo playback deferred while dashboard1 and CallingHome are prioritized; hotspot host records currently point to a different address than DNS. Incoming remote XLX peer requests reached UDP 10002 and were denied by Gatekeeper as expected with the Echo-only interlink configuration. The operator-approved XLX839 Module F link was established after a live reload; Module E Echo stayed linked. The configured Module C peer did not acknowledge within the test window. Audio tests remain pending. Steps 11A and 11B: successful controlled restart and cold boot verification, including exclusive Echo E, automatic Module F link, unchanged protected registration key/configuration, swap, HTTPS, scheduled timers and no failed units. The manual core is verified; automated installer implementation and fresh-VM testing are next.
 
 ## Documentation
 

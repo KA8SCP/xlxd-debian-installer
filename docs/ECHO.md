@@ -84,7 +84,7 @@ StandardError=journal
 WantedBy=multi-user.target xlxd.service
 ```
 
-On 2026-12-27, unit verification and startup succeeded. Process ran with a numeric non-root dynamic UID, both UDP 10002 bindings were confirmed, and XLXD connected to the ECHO peer on E after live interlink reload. Logs show connect packet, acknowledgement, peer and client registration; XML reports ECHO, loopback, linked module E, XLX. Both services were enabled and active; no failed systemd units were listed. Actual playback, dashboard verification and lifecycle/reboot tests remain pending.
+On 2026-12-27, unit verification and startup succeeded. Process ran with a numeric non-root dynamic UID, both UDP 10002 bindings were confirmed, and XLXD connected to the ECHO peer on E after live interlink reload. Logs show connect packet, acknowledgement, peer and client registration; XML reports ECHO, loopback, linked module E, XLX. Both services were enabled and active; no failed systemd units were listed. Dashboard XML/peer verification, controlled XLXD restart and full reboot subsequently passed; Echo automatically restarted and reconnected exclusively on E, and the Module F link also recovered. Actual audio playback remains pending.
 
 ## Acceptance tests
 

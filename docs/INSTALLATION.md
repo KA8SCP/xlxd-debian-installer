@@ -71,7 +71,7 @@ For a low-memory pilot without existing swap, the following reproduces the proce
 )
 ```
 
-Expected: 2 GiB swap active, mode 0600, and a valid fstab. The pilot's fstab check reported zero errors and one warning concerning the regular-file swap source; this warning was reviewed with swap active. If there is a genuine error, stop and inspect the backup and new entry before rebooting. Reboot verification is still pending. A 2 GiB swapfile is a pilot choice; it is not a universal requirement.
+Expected: 2 GiB swap active, mode 0600, and a valid fstab. The pilot's fstab check reported zero errors and one warning concerning the regular-file swap source; this warning was reviewed with swap active. If there is a genuine error, stop and inspect the backup and new entry before rebooting. Reboot verification passed in Step 11B.3. A 2 GiB swapfile is a pilot choice; it is not a universal requirement.
 
 ## Step 2B — Package updates (verified)
 
@@ -94,7 +94,7 @@ On the clean pilot, review available package upgrades, then update in a controll
 )
 ```
 
-Review the upgrade prompt and any restart request. Do not automatically reboot; coordinate a reboot if needed and repeat the baseline checks, including swap. On 2026-12-27, all configured package indexes refreshed successfully. There were zero upgrades, installs, removals or held-back upgrades; package checks returned without errors, no reboot-required flag was present, and no failed units were listed. Swap remained active. Reboot persistence is still pending.
+Review the upgrade prompt and any restart request. Do not automatically reboot; coordinate a reboot if needed and repeat the baseline checks, including swap. On 2026-12-27, all configured package indexes refreshed successfully. There were zero upgrades, installs, removals or held-back upgrades; package checks returned without errors, no reboot-required flag was present, and no failed units were listed. Swap remained active. Reboot persistence subsequently passed in Step 11B.3.
 
 ## Step 3 — Build prerequisites (verified)
 
@@ -147,7 +147,7 @@ On the pilot the route-selected IPv4 was verified as assigned to the local inter
 
 Review the pinned upstream unit at `scripts/xlxd.service`. It uses `Type=forking`, `PIDFile=/var/log/xlxd.pid`, `ExecStart=/xlxd/xlxd /xlxd/xlxd.ini`, root service identity, and `Restart=on-abnormal`; ensure the configured PID path matches. Install the unit only after checking for existing units and stale PID files. Verify with systemd-analyze, reload and start under controlled test-only network exposure, then check actual MainPID, PID file, UDP listeners, XML report and logs. Enable only after initial verification. A running process is not proof of working network/protocol connections. Review newer upstream fixes before making this pinned test version publicly available.
 
-Initial native startup succeeded on XLX153: PID file matched systemd MainPID, the configured local interface had the expected protocol listeners, the JSON port had no listener, and XML reported 2.7.2. All three remote ID databases loaded. Enabled at boot; restart/reboot and protocol audio tests remain pending. The generated XML report was mode 0666; this is unnecessarily writable by other local users. The pinned daemon calls umask(0) after forking and rewrites XML using a truncating stream. Plan to tighten the existing report file to root-owned 0644 and ensure it is precreated with that mode by the service at startup; check PID-file permissions and verify persistence before accepting the fix. Preserve the upstream unit and use a version-specific drop-in, not a source edit.
+Initial native startup succeeded on XLX153: PID file matched systemd MainPID, the configured local interface had the expected protocol listeners, the JSON port had no listener, and XML reported 2.7.2. All three remote ID databases loaded. Enabled at boot; restart/reboot subsequently passed in Step 11. Protocol audio tests remain pending. The generated XML report was mode 0666; this is unnecessarily writable by other local users. The pinned daemon calls umask(0) after forking and rewrites XML using a truncating stream. Plan to tighten the existing report file to root-owned 0644 and ensure it is precreated with that mode by the service at startup; check PID-file permissions and verify persistence before accepting the fix. Preserve the upstream unit and use a version-specific drop-in, not a source edit.
 
 ## Step 8A.1R — Report file permissions (verified during runtime)
 
@@ -159,7 +159,7 @@ UMask=0022
 ExecStartPre=/usr/bin/install -o root -g root -m 0644 /dev/null /var/log/xlxd.xml
 ```
 
-Systemd reload and unit verification succeeded. Both modes remained 0644 after waiting 12 seconds for the XML refresh, and systemd listed the drop-in. XLXD remained active and was not restarted. Verify the pre-start action and file modes after service restart and reboot before declaring persistence validated. For reruns, inspect any existing drop-in and stop if its contents differ; do not overwrite unrelated settings.
+Systemd reload and unit verification succeeded. Both modes remained 0644 after waiting 12 seconds for the XML refresh, and systemd listed the drop-in. XLXD remained active and was not restarted. Steps 11A and 11B.3 subsequently verified both file modes remained 0644 following controlled restart and full reboot. For reruns, inspect any existing drop-in and stop if its contents differ; do not overwrite unrelated settings.
 
 ## Step 8B.1 — Build and install Echo/parrot (verified)
 
@@ -189,7 +189,7 @@ Pilot configured Active=true, 600-second PushDelay, USA, public HTTP dashboard U
 
 Use a systemd one-shot service and timer to request the local dashboard every five minutes, leaving the upstream 600-second push limiter intact (no forced registration on every timer tick). Configure local host resolution for HTTP and later HTTPS; do not bypass TLS verification. Verify timer scheduling and a successful local request, then independently inspect the XLX directory record and last contact/address if exposed. The dashboard writes the timestamp before attempting the outbound API request, so neither local HTTP 200 nor the timestamp alone proves accepted registration. Check directory/host propagation separately.
 
-The pilot installed `xlxd-callinghome.service` and `xlxd-callinghome.timer`. The one-shot local request returned Result=success / ExecMainStatus=0; timer is active/enabled and scheduled every five minutes. It requests the dashboard without forced registration and resolves the configured FQDN to loopback for HTTP and HTTPS. It must still be checked after reboot and after HTTPS migration. The operator also confirmed the public HTTP dashboard rendered in a browser.
+The pilot installed `xlxd-callinghome.service` and `xlxd-callinghome.timer`. The one-shot local request returned Result=success / ExecMainStatus=0; timer is active/enabled and scheduled every five minutes. It requests the dashboard without forced registration and resolves the configured FQDN to loopback for HTTP and HTTPS. The timer remained active and scheduled after HTTPS migration and reboot in Steps 9B.2 and 11B.3. The operator also confirmed the public HTTP dashboard rendered in a browser.
 
 ## Step 9A.4 — Public directory verification (stale record)
 
@@ -205,7 +205,7 @@ Before enabling CallingHome or making the first registration request, ask the op
 
 ## Step 9B — HTTPS (issuance and local verification passed)
 
-After the Apache dashboard1 HTTP virtual host works, follow the [HTTPS plan](HTTPS.md) to obtain a trusted certificate and verify automatic renewal. HTTPS is a configurable installer feature planned for implementation. On the pilot, Certbot 4.0.0 installed a Let's Encrypt certificate using the Apache plugin without enforcing a redirect. Apache syntax passed, TCP 443 listened, a hostname-verified local HTTPS request rendered the dashboard, certbot.timer was scheduled, and `certbot renew --dry-run` succeeded. Certificate expiry is 2027-03-27. Step 9B.2 backed up dashboard config outside the web root, changed the advertised URL to HTTPS, passed PHP and Apache syntax checks, reloaded Apache and triggered CallingHome over verified local HTTPS. Both registration files remained mode 0600; all five checked services/timers active and no failed units. Public HTTPS validation and reboot persistence remain pending.
+After the Apache dashboard1 HTTP virtual host works, follow the [HTTPS plan](HTTPS.md) to obtain a trusted certificate and verify automatic renewal. HTTPS is a configurable installer feature planned for implementation. On the pilot, Certbot 4.0.0 installed a Let's Encrypt certificate using the Apache plugin without enforcing a redirect. Apache syntax passed, TCP 443 listened, a hostname-verified local HTTPS request rendered the dashboard, certbot.timer was scheduled, and `certbot renew --dry-run` succeeded. Certificate expiry is 2027-03-27. Step 9B.2 backed up dashboard config outside the web root, changed the advertised URL to HTTPS, passed PHP and Apache syntax checks, reloaded Apache and triggered CallingHome over verified local HTTPS. Both registration files remained mode 0600; all five checked services/timers active and no failed units. Public HTTPS validation remains pending; local HTTPS passed following restart and reboot in Step 11.
 
 ## Step 9C — Directory recheck (still stale)
 
@@ -216,6 +216,16 @@ At 19:20 EST the public directory still showed the original comment and last con
 Two remote XLX peers requested Modules A and F. The reflector logged Gatekeeper denials, consistent with its current Echo-only interlink list. This establishes inbound XLX packet reachability from those peers, not successful authorized links, other protocol reachability or audio. Restore only operator-approved interlinks with matching remote configuration; do not disable Gatekeeper or automatically import peers on clean installs. The operator chose to reserve Module E for local Echo and retain the prior Module F DVBot link and Module C peer, pending activation. Offer explicit interlink import with a review for overlapping Echo modules; preserve existing authorized interlinks on upgrades.
 
 Step 10A: the pilot backed up the Echo-only interlink file and atomically installed two operator-approved historical peers (C and F), leaving Echo exclusively on E. DNS resolved both remote hostnames. Gatekeeper loaded three entries automatically approximately 26 seconds after the file update, without daemon restart; the Module F peer acknowledged and appeared in XML while Echo remained linked. The Module C peer was repeatedly contacted but did not acknowledge within the 60-second observation window. Do not infer the cause from this observation; check remote authorization and compatibility separately. All five checked units remained active and no failed units were reported. No remote systems were changed.
+
+## Step 11 — Controlled restart and full reboot (passed)
+
+On 2026-12-27, Step 11A restarted XLXD; a new main PID and automatically restarted Echo service were verified, both with zero unexpected restarts. ECHO on E and the authorized Module F peer reconnected within eight seconds, both UDP 10002 sockets were correct, UDP 10001 remained closed locally, XML version was 2.7.2, PID/XML modes were 0644, CallingHome state files were 0600, local HTTPS rendered, and no systemd failures were reported. The Module C peer remained unacknowledged; unauthorized peer denial continued.
+
+Step 11B.1 recorded boot ID and checksums privately under `/root/xlxd-pre-reboot-checks` (directory 0700), verified five units enabled/active, swap configuration and system health. After a deliberate reboot, Step 11B.3 confirmed a changed boot ID and matching checksums for INI, interlink, dashboard config and original registration key without exposing the key. Persistent 2 GiB swap activated, all five services/timers were active/enabled, runtime and registration permissions remained correct, expected ECHO and Module F links reappeared, HTTPS rendered with normal certificate validation, UDP 10001 remained disabled, both timers were scheduled and no units failed. The pilot had approximately 595 MiB available RAM and unused swap shortly after boot. This verifies core lifecycle persistence on this VM; directory acceptance, public HTTPS browser test, Module C acknowledgment, end-to-end audio and longer-term log handling remain separate tests.
+
+## Step 12 — Installer implementation (next)
+
+Convert the verified clean-install procedure into a separate guarded candidate, preserving the original installer until license and release review are resolved. Use the pinned tested revision specifically for reproducibility, with a separate review of subsequent upstream fixes before release. Prompt for reflector identity, local interface, dashboard metadata, optional HTTPS, existing/new/deferred CallingHome identity, and optional approved interlink import. Enable Module E Echo by default with alternate module selection. Keep secrets private, reject existing installations by default, provide backups and verification gates, and do not automatically reboot or alter remote peers/cloud firewalls. Test on a separate clean Debian 13 VM using a non-conflicting test identity; do not rerun an untested installer against XLX153 or another existing fleet system.
 
 ## Later stages
 

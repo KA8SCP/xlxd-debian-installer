@@ -24,7 +24,7 @@
 | 5 | Build with memory-appropriate parallelism | Verified |
 | 6 | Review and install binary, configuration and required data | Verified |
 | 7 | Configure reflector identity, modules and network settings | Verified; runtime binding subsequently observed |
-| 8A | Configure version-specific systemd service; validate startup | Initial startup and permission correction verified; restart persistence pending |
+| 8A | Configure version-specific systemd service; validate startup | Initial startup, permission correction, restart and reboot verified |
 | 8B.1 | Build and install pinned XLXEcho binary | Verified |
 | 8B.2 | Activate local XLXEcho peer on Module E; validate sockets | Verified |
 | 8B.3 | Verify D-Star Echo audio playback | Deferred by operator until directory/address propagation |
@@ -35,7 +35,7 @@
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Local TLS, renewal dry run and local advertised URL update verified; external HTTPS pending; see [HTTPS](HTTPS.md) |
 | 9C | Recheck central directory after key restoration and HTTPS advertisement | Record unchanged at 19:20 EST; investigate outbound registration separately |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Live interlink reload verified; authorized Module F peer connected; Module C peer awaiting acknowledgment; Echo retained on E; audio pending |
-| 11 | Verify restart/reboot, persistence and log handling | Pending |
+| 11 | Verify restart/reboot, persistence and log handling | Controlled restart and reboot passed; configuration and key unchanged, swap, permissions, services/timers, local HTTPS and E/F links verified; longer-term logging review pending |
 | 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |
 | 13 | Review documentation, licensing, compatibility and release readiness | Pending |
 

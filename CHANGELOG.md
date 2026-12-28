@@ -4,6 +4,8 @@
 
 ### 2026-12-27
 
+- Steps 11A and 11B.1–3 passed: controlled restart and full reboot confirmed, automatic startup/reconnection of Echo E and authorized Module F interlink, unchanged configuration and CallingHome key checksums, persistent 2 GiB swap, correct runtime/state permissions, verified local HTTPS, active/enabled services and timers, no failed units. Core manual pilot installation/lifecycle validation complete. Installer implementation, separate clean-VM test, central registration, public HTTPS and audio tests remain pending.
+
 - Step 9C.1 confirmed API DNS and PHP public directory GET as www-data; no matching CallingHome errors, protected files and active/enabled timer. Operator elected to allow directory time to update; POST acceptance still unverified.
 - Step 10A verified live interlink reload with automatic Gatekeeper authorization of the approved Module F peer; Echo remained linked on E. Historical Module C peer configured but had not acknowledged within the test window. No remote systems changed, no service failures.
 

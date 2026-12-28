@@ -17,7 +17,7 @@ Certbot's renewal mechanism and Apache configuration must be checked rather than
 
 ## Pilot results — 2026-12-27
 
-Certbot 4.0.0 issued an ECDSA certificate for the configured FQDN, expiring 2027-03-27, and deployed the Apache SSL virtual host. Apache syntax passed, TCP 443 was listening, the local dashboard request verified the certificate and rendered its title, `certbot.timer` was scheduled, and all simulated renewals succeeded. No HTTP redirect was enforced at this stage to preserve existing monitoring compatibility. Step 9B.2 updated the local CallingHome advertisement to HTTPS, verified the local request and protected state files. Step 9C showed the central record remained stale, so accepted registration is not established. Public HTTPS access, monitoring compatibility and reboot persistence remain to be validated.
+Certbot 4.0.0 issued an ECDSA certificate for the configured FQDN, expiring 2027-03-27, and deployed the Apache SSL virtual host. Apache syntax passed, TCP 443 was listening, the local dashboard request verified the certificate and rendered its title, `certbot.timer` was scheduled, and all simulated renewals succeeded. No HTTP redirect was enforced at this stage to preserve existing monitoring compatibility. Step 9B.2 updated the local CallingHome advertisement to HTTPS, verified the local request and protected state files. Step 9C showed the central record remained stale, so accepted registration is not established. Local HTTPS and the renewal timer remained operational after the controlled restart and full reboot in Step 11. Public HTTPS access, monitoring compatibility and longer-term renewal failure handling remain to be validated.
 
 ## Acceptance (remaining checks)
 
