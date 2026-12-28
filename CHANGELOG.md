@@ -4,7 +4,7 @@
 
 ### 2026-12-28
 
-- Identified dashboard1 `ContactEmail` placeholder on pilot and documented public support email prompt, independently of ACME email and CallingHome comment; documented advanced INI configuration and standard port preservation. Pilot correction pending verification.
+- Identified dashboard1 `ContactEmail` placeholder on pilot and documented public support email prompt, independently of ACME email and CallingHome comment; documented advanced INI configuration and standard port preservation. Step 11C correction verified: backup, PHP lint, HTTPS mailto footer and operator screenshot confirmed; no XLXD restart.
 
 ### 2026-12-27
 

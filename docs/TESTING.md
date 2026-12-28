@@ -64,6 +64,8 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 | Step 11A | Controlled restart passed; new XLXD main PID, Echo automatically restarted, zero unexpected restarts, E/F peers recovered within eight seconds, XML/PID 0644 and registration files 0600, separate UDP 10002 bindings and no UDP 10001 listener; local HTTPS verified; no failed units. |
 | Step 11B.1–3 | Full reboot verified at 19:33 EST: changed boot ID, unchanged private checksums for INI/interlink/dashboard config/registration key, 2 GiB swap active, five units active and enabled, XML/PID 0644 and registration files 0600, E/F reconnected, local HTTPS working and both timers scheduled, zero failed units; about 595 MiB available RAM and zero swap used. |
 
+| Step 11C | Dashboard ContactEmail placeholder replaced with operator-approved support address; configuration backup, PHP syntax and local HTTPS mailto link verified, operator screenshot confirms corrected footer. No daemon restart. |
+
 **Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration was still stale at last check; public HTTPS browser validation, vendor host-list propagation, Module C acknowledgment, all end-to-end audio tests, longer-term log review and release/security/license gates remain open.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
