@@ -4,6 +4,9 @@
 
 ### 2026-12-27
 
+- Step 9C.1 confirmed API DNS and PHP public directory GET as www-data; no matching CallingHome errors, protected files and active/enabled timer. Operator elected to allow directory time to update; POST acceptance still unverified.
+- Step 10A verified live interlink reload with automatic Gatekeeper authorization of the approved Module F peer; Echo remained linked on E. Historical Module C peer configured but had not acknowledged within the test window. No remote systems changed, no service failures.
+
 - Verified Step 9B.2: local CallingHome HTTPS advertisement, protected config backup, syntax tests, local HTTPS trigger and state permissions; no failed units.
 - Step 9C: central record remained stale despite successful local timer invocation; pinned dashboard code does not validate upstream response body or propagate result to the HTTP client. Preserve registration key and investigate without exposing it.
 - Operator selected exclusive local Echo Module E and approved historical Module C and Module F (DVBot) interlinks for later restoration; installer import/review requirements noted.

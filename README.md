@@ -21,7 +21,7 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 9B: Certbot 4.0.0 issued and deployed a trusted Let's Encrypt certificate; local HTTPS and simulated renewal verified. Step 9B.2 updated the local CallingHome URL to HTTPS; Step 9C still returned the old directory last contact and comment. Public HTTPS browser check and accepted registration remain pending.
 - Step 8A: native systemd service active/enabled, PID and XML verified, ID databases retrieved. XML and PID permissions tightened to 0644 and service drop-in loaded; restart persistence pending.
 - Step 8B.1: pinned XLXEcho built and installed; Module E service activation verified in Step 8B.2; audio verification pending. Echo will be enabled by default and configurable.
-- Echo playback deferred while dashboard1 and CallingHome are prioritized; hotspot host records currently point to a different address than DNS. Incoming remote XLX peer requests reached UDP 10002 and were denied by Gatekeeper as expected with the Echo-only interlink configuration. Authorized remote links, audio and restart tests remain pending.
+- Echo playback deferred while dashboard1 and CallingHome are prioritized; hotspot host records currently point to a different address than DNS. Incoming remote XLX peer requests reached UDP 10002 and were denied by Gatekeeper as expected with the Echo-only interlink configuration. The operator-approved XLX839 Module F link was established after a live reload; Module E Echo stayed linked. The configured Module C peer did not acknowledge within the test window. Audio and restart tests remain pending.
 
 ## Documentation
 

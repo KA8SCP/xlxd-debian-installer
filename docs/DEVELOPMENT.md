@@ -34,7 +34,7 @@
 | 9A.4 | Independently verify directory registration | Original key restored; directory recheck pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Local TLS, renewal dry run and local advertised URL update verified; external HTTPS pending; see [HTTPS](HTTPS.md) |
 | 9C | Recheck central directory after key restoration and HTTPS advertisement | Record unchanged at 19:20 EST; investigate outbound registration separately |
-| 10 | Validate DNS, firewall, protocol links and two-way audio | Incoming remote XLX requests observed; Gatekeeper denied unconfigured peers; authorized links and audio pending |
+| 10 | Validate DNS, firewall, protocol links and two-way audio | Live interlink reload verified; authorized Module F peer connected; Module C peer awaiting acknowledgment; Echo retained on E; audio pending |
 | 11 | Verify restart/reboot, persistence and log handling | Pending |
 | 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |
 | 13 | Review documentation, licensing, compatibility and release readiness | Pending |
