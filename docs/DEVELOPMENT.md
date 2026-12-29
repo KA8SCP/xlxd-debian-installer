@@ -27,14 +27,14 @@
 | 8A | Configure version-specific systemd service; validate startup | Initial startup, permission correction, restart and reboot verified |
 | 8B.1 | Build and install pinned XLXEcho binary | Verified |
 | 8B.2 | Activate local XLXEcho peer on Module E; validate sockets | Verified |
-| 8B.3 | Verify D-Star Echo audio playback | Deferred by operator until directory/address propagation |
+| 8B.3 | Verify D-Star Echo audio playback | Passed by operator report on 2026-12-29 after directory recovery and hotspot refresh |
 | 9A.1 | Deploy dashboard1, Apache/PHP and XML access | Local HTTP verified |
 | 9A.2 | Configure CallingHome | Local configuration and state verified; registration unverified |
 | 9A.3 | Establish periodic CallingHome trigger | Verified initial service and timer state |
 | 9A.4 | Independently verify directory registration | Original key restored; directory recheck pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Local TLS, renewal dry run and local advertised URL update verified; external HTTPS pending; see [HTTPS](HTTPS.md) |
 | 9C | Recheck central directory after key restoration and HTTPS advertisement | HTTP 200 with Wrong Hash confirmed on 2026-12-29; later green registry status reported and three public Pi-Star host files updated, consistent with timeout recovery |
-| 10 | Validate DNS, firewall, protocol links and two-way audio | Live interlink reload verified; authorized Module F peer connected; Module C peer awaiting acknowledgment; Echo retained on E; audio pending |
+| 10 | Validate DNS, firewall, protocol links and two-way audio | Live interlink reload verified; authorized Module F peer connected; Module C peer awaiting acknowledgment; Echo retained on E and D-STAR playback verified by operator; other protocol audio pending |
 | 11 | Verify restart/reboot, persistence and log handling | Controlled restart and reboot passed; configuration and key unchanged, swap, permissions, services/timers, local HTTPS and E/F links verified; longer-term logging review pending |
 | 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |
 | 13 | Review documentation, licensing, compatibility and release readiness | Pending |

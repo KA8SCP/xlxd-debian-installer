@@ -4,7 +4,7 @@ The standard for new fleet installs is Module E. Provide an installer option to 
 
 ## Implementation candidate
 
-Use the existing [narspt/XLXEcho](https://github.com/narspt/XLXEcho) standalone local peer rather than assuming the reflector has an equivalent built-in feature. Initial source-review pin: [8a54cce](https://github.com/narspt/XLXEcho/tree/8a54cce758cc81ce593822142a32429b07740193). On 2026-12-27 XLX153 successfully fetched, compiled and installed this exact revision; see [Testing](TESTING.md) for the binary checksum. Echo peer activation verified; actual playback pending. Source declares GPL-3.0-or-later; preserve notices and review license requirements before redistribution.
+Use the existing [narspt/XLXEcho](https://github.com/narspt/XLXEcho) standalone local peer rather than assuming the reflector has an equivalent built-in feature. Initial source-review pin: [8a54cce](https://github.com/narspt/XLXEcho/tree/8a54cce758cc81ce593822142a32429b07740193). On 2026-12-27 XLX153 successfully fetched, compiled and installed this exact revision; see [Testing](TESTING.md) for the binary checksum. Echo peer activation verified; operator-confirmed D-STAR playback passed on 2026-12-29. Source declares GPL-3.0-or-later; preserve notices and review license requirements before redistribution.
 
 Upstream uses a single C file, built with gcc. The established fleet configuration is:
 
@@ -84,7 +84,7 @@ StandardError=journal
 WantedBy=multi-user.target xlxd.service
 ```
 
-On 2026-12-27, unit verification and startup succeeded. Process ran with a numeric non-root dynamic UID, both UDP 10002 bindings were confirmed, and XLXD connected to the ECHO peer on E after live interlink reload. Logs show connect packet, acknowledgement, peer and client registration; XML reports ECHO, loopback, linked module E, XLX. Both services were enabled and active; no failed systemd units were listed. Dashboard XML/peer verification, controlled XLXD restart and full reboot subsequently passed; Echo automatically restarted and reconnected exclusively on E, and the Module F link also recovered. Actual audio playback remains pending.
+On 2026-12-27, unit verification and startup succeeded. Process ran with a numeric non-root dynamic UID, both UDP 10002 bindings were confirmed, and XLXD connected to the ECHO peer on E after live interlink reload. Logs show connect packet, acknowledgement, peer and client registration; XML reports ECHO, loopback, linked module E, XLX. Both services were enabled and active; no failed systemd units were listed. Dashboard XML/peer verification, controlled XLXD restart and full reboot subsequently passed; Echo automatically restarted and reconnected exclusively on E, and the Module F link also recovered. On 2026-12-29, the operator confirmed an external D-STAR hotspot linked to Module E and heard the recorded playback following directory recovery and hotspot refresh. This is end-to-end operator-confirmed audio evidence, not an independent recording or protocol trace.
 
 ## Acceptance tests
 

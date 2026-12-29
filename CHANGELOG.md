@@ -4,6 +4,8 @@
 
 ### 2026-12-29
 
+- Step 10B / 8B.3 passed: operator explicitly confirmed successful D-STAR connection to XLX153E and recorded Echo playback. Alpine Pi-Star D-STAR JSON records updated; DMR files remained stale. The live DStarGateway process was supervised by pistar-mcp, not OpenRC; controlled hotspot reboot recommended, no reflector change required. Other modes and openSPOT remain untested.
+
 - Step 9C.4: operator reported green registry status; independent Pi-Star DMR_Hosts, XLXHosts and DCS_Hosts checks verified new IPv4. Recovery is consistent with administrator-described timeout; no further manual reset or key change was reported. Exact timeout duration/start not established. Local hotspot refresh and audio remain pending.
 
 - Operator-supplied XLX forum screenshot records LX1IQ's guidance: a changed hash causes red status; leave the reflector online and the Selfcare database updates automatically once its timeout elapses. The question referenced 48 hours, but exact duration and start event were not confirmed in the reply. Preserve the key and wait/recheck rather than immediately request a reset; durable hash storage must be configured before first CallingHome.

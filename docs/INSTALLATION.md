@@ -169,7 +169,7 @@ The pilot cloned narspt/XLXEcho to `/usr/local/src/XLXEcho`, verified commit `8a
 
 Step 8A.1R was verified at runtime; retain the permission safety gate before Echo activation. Follow the [Echo plan](ECHO.md) for the local peer, and confirm the interface-specific XLXD socket leaves loopback UDP 10002 available. Proposed service retains XLX839 lifecycle dependencies, but uses a dedicated dynamic unprivileged service user and systemd journal because the pinned program needs neither root nor write access to files. Test that adaptation; do not silently add a peer to an existing interlink configuration. Start Echo locally and verify the socket before adding `ECHO 127.0.0.1 E`. Wait for live interlink reload and verify peer/Module E in logs and report before enabling at boot. On XLX153 the adapted unit started successfully with a non-root dynamic UID; the two UDP 10002 listeners coexisted. The interlink file was backed up and the ECHO entry appended; gatekeeper picked it up without restarting XLXD. The connect/ack, peer and client entries for E were observed in logs and XML. Both services were enabled and active and no failed units were listed. See [ECHO.md](ECHO.md) for the tested unit.
 
-## Step 8B.3 — D-Star Echo playback (deferred)
+## Step 8B.3 — D-Star Echo playback (passed by operator report)
 
 Use an authorized remote test client with correct public DNS and restricted test firewall access. Connect to XLX153 Module E, transmit a brief identified test message, unkey, and listen for the returned audio. Confirm playback by operator report and review timestamped XLXD logs for the test. Peer connection alone is not proof of playback. Restart/reboot and other protocol tests are separate.
 
@@ -220,6 +220,10 @@ An operator-supplied screenshot of the [XLX forum discussion, “XLX155 New Hash
 ### Step 9C.4 — Registry recovery verified
 
 Later on 2026-12-29 the operator reported the central reflector indicator green. Independent checks of Pi-Star's [DMR_Hosts.txt](https://www.pistar.uk/downloads/DMR_Hosts.txt), [XLXHosts.txt](https://www.pistar.uk/downloads/XLXHosts.txt) and [DCS_Hosts.txt](https://www.pistar.uk/downloads/DCS_Hosts.txt) all showed the new public IPv4 address for the pilot, replacing the old one. This is evidence of recovered directory registration and published host-file propagation, consistent with the forum timeout guidance. No further key replacement, manual registry reset or local restart was reported. Exact acceptance time and timeout start/duration remain unknown. Confirm local hotspot refresh and audio separately; do not impose a fixed timeout or automatically replace the credential in the installer.
+
+### Step 10B — Hotspot refresh and D-STAR Echo validation
+
+On 2026-12-29, the Alpine-based Pi-Star hotspot's DStar_Hosts.json had updated at 17:37 EST and all four aliases (DCS, XLX, REF, XRF) contained the new address; DMR_Hosts.txt and XLXHosts.txt still showed the old address and Dec 23 timestamps. The DStarGateway INI documented a default 72-hour host reload interval. OpenRC reported dstargateway stopped even though the live process was a child of pistar-mcp; do not manually start/restart an independently supervised gateway through OpenRC. A controlled hotspot reboot was recommended when idle, rather than editing downloaded host files. The operator then confirmed successful XLX153E connectivity and explicitly confirmed hearing recorded Echo audio playback. No reflector changes were required. Operator confirmation is the audio evidence; no independent audio recording or protocol trace was collected. DMR and openSPOT refresh/playback remain unverified.
 
 ## Step 10 — Initial remote peer evidence
 

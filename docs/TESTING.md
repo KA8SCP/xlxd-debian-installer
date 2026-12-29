@@ -70,7 +70,9 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 
 | Step 9C.4 | 2026-12-29 operator reported green central indicator; independent public DMR, XLX and DCS Pi-Star host-file checks confirmed new IPv4. Consistent with automatic timeout recovery; exact elapsed time unconfirmed. Local hotspot refresh/openSPOT and audio tests pending. |
 
-**Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration recovered later on 2026-12-29 after the `Wrong Hash` observation; the three published Pi-Star host files show the new address. Public HTTPS browser validation, local hotspot/openSPOT refresh, Module C acknowledgment, end-to-end audio tests, longer-term log review and release/security/license gates remain open.
+| Step 10B / 8B.3 | 2026-12-29: D-STAR JSON aliases updated on Alpine Pi-Star; DMR files still stale. Read-only inspection established live dstargateway parent pistar-mcp despite OpenRC stopped status; controlled reboot recommended. Operator confirmed successful connection on XLX153E and heard recorded playback. No independent recording or traffic trace. |
+
+**Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration recovered later on 2026-12-29 after the `Wrong Hash` observation; the three published Pi-Star host files show the new address. D-STAR hotspot connection and Echo audio playback passed by operator report. Public HTTPS browser validation, DMR/openSPOT refresh, Module C acknowledgment, other protocol audio tests, longer-term log review and release/security/license gates remain open.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -78,7 +80,7 @@ On 2026-12-27, a connection attempt from the operator's Alpine-based hotspot fai
 
 ## Existing fleet reference (not a pilot test)
 
-Read-only XLX839 checks on 2026-12-27 verified both services enabled and active, ECHO on Module E, separate UDP 10002 bindings to the local interface and loopback, and the existing Echo unit's dependency/restart configuration. XLX839 uses a legacy SysV XLXD wrapper; the pilot will use the native systemd unit. See [Echo reference](ECHO.md#working-fleet-reference-xlx839). Live playback on XLX153 remains untested.
+Read-only XLX839 checks on 2026-12-27 verified both services enabled and active, ECHO on Module E, separate UDP 10002 bindings to the local interface and loopback, and the existing Echo unit's dependency/restart configuration. XLX839 uses a legacy SysV XLXD wrapper; the pilot will use the native systemd unit. See [Echo reference](ECHO.md#working-fleet-reference-xlx839). Live D-STAR playback on XLX153 subsequently passed by operator report.
 
 ## Acceptance checklist
 
@@ -99,7 +101,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [x] Build and verify installed pinned XLXEcho binary
 - [x] Verify local XLXEcho socket binding and peer on Module E
 - [x] Verify Echo service and local peer recover after XLXD restart and reboot; authorized Module F peer also recovered
-- [ ] Verify recorded audio playback and non-Echo modules unaffected during audio testing
+- [x] Verify recorded D-STAR Echo audio playback (operator-confirmed)
+- [ ] Verify non-Echo modules unaffected during additional audio testing
 - [x] Verify PID/XML read access and dashboard1 initial local HTTP render under web user
 - [x] Verify public HTTP dashboard render
 - [ ] Verify dashboard refresh behavior and public HTTPS from a remote client
