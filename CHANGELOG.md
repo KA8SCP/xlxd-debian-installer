@@ -4,6 +4,8 @@
 
 ### 2026-12-29
 
+- Operator-supplied XLX forum screenshot records LX1IQ's guidance: a changed hash causes red status; leave the reflector online and the Selfcare database updates automatically once its timeout elapses. The question referenced 48 hours, but exact duration and start event were not confirmed in the reply. Preserve the key and wait/recheck rather than immediately request a reset; durable hash storage must be configured before first CallingHome.
+
 - Step 9C.3 captured the master API's application response `Wrong Hash` despite HTTP 200 after more than 24 hours of stale registration. The normal POST reached the registry; key format was valid but identity rejected. Local Echo should remain intact despite separate directory interlink warning. Recover the exact registered key or coordinate an authorized reset; installer must distinguish application rejection from transport success. No local configuration or secrets changed.
 
 ### 2026-12-28
