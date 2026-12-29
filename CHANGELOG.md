@@ -2,6 +2,10 @@
 
 ## Unreleased — development/xlxd-2.7-2.8
 
+### 2026-12-29
+
+- Step 9C.3 captured the master API's application response `Wrong Hash` despite HTTP 200 after more than 24 hours of stale registration. The normal POST reached the registry; key format was valid but identity rejected. Local Echo should remain intact despite separate directory interlink warning. Recover the exact registered key or coordinate an authorized reset; installer must distinguish application rejection from transport success. No local configuration or secrets changed.
+
 ### 2026-12-28
 
 - Identified dashboard1 `ContactEmail` placeholder on pilot and documented public support email prompt, independently of ACME email and CallingHome comment; documented advanced INI configuration and standard port preservation. Step 11C correction verified: backup, PHP lint, HTTPS mailto footer and operator screenshot confirmed; no XLXD restart.

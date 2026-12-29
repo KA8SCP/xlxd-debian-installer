@@ -66,7 +66,9 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 
 | Step 11C | Dashboard ContactEmail placeholder replaced with operator-approved support address; configuration backup, PHP syntax and local HTTPS mailto link verified, operator screenshot confirms corrected footer. No daemon restart. |
 
-**Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration was still stale at last check; public HTTPS browser validation, vendor host-list propagation, Module C acknowledgment, all end-to-end audio tests, longer-term log review and release/security/license gates remain open.
+| Step 9C.3 | 2026-12-29: self-registration host file still stale, red directory status. One normal POST using deployed dashboard classes captured HTTP 200 and application answer `Wrong Hash`; key format valid but server rejected identity. ECHO reported invalid as registry peer name; remote interlink save messages separate. No key printed, no local config changed. Registration recovery pending. |
+
+**Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration was explicitly rejected (`Wrong Hash`) on 2026-12-29; public HTTPS browser validation, vendor host-list propagation, Module C acknowledgment, all end-to-end audio tests, longer-term log review and release/security/license gates remain open.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
