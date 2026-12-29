@@ -33,7 +33,7 @@
 | 9A.3 | Establish periodic CallingHome trigger | Verified initial service and timer state |
 | 9A.4 | Independently verify directory registration | Original key restored; directory recheck pending |
 | 9B | Obtain Let's Encrypt certificate using Certbot; verify HTTPS and renewal | Local TLS, renewal dry run and local advertised URL update verified; external HTTPS pending; see [HTTPS](HTTPS.md) |
-| 9C | Recheck central directory after key restoration and HTTPS advertisement | HTTP 200 with application-level Wrong Hash confirmed on 2026-12-29; authorized key recovery pending |
+| 9C | Recheck central directory after key restoration and HTTPS advertisement | HTTP 200 with Wrong Hash confirmed on 2026-12-29; later green registry status reported and three public Pi-Star host files updated, consistent with timeout recovery |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Live interlink reload verified; authorized Module F peer connected; Module C peer awaiting acknowledgment; Echo retained on E; audio pending |
 | 11 | Verify restart/reboot, persistence and log handling | Controlled restart and reboot passed; configuration and key unchanged, swap, permissions, services/timers, local HTTPS and E/F links verified; longer-term logging review pending |
 | 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |

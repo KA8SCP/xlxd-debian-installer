@@ -68,7 +68,9 @@ A previous exploratory install using the N5AMD workflow with only the XLXD repos
 
 | Step 9C.3 | 2026-12-29: self-registration host file still stale, red directory status. One normal POST using deployed dashboard classes captured HTTP 200 and application answer `Wrong Hash`; key format valid but server rejected identity. ECHO reported invalid as registry peer name; remote interlink save messages separate. No key printed, no local config changed. Registration recovery pending; operator-supplied forum administrator guidance says changed key may be accepted automatically after the Selfcare timeout while online. Exact interval/start not confirmed. |
 
-**Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration was explicitly rejected (`Wrong Hash`) on 2026-12-29; public HTTPS browser validation, vendor host-list propagation, Module C acknowledgment, all end-to-end audio tests, longer-term log review and release/security/license gates remain open.
+| Step 9C.4 | 2026-12-29 operator reported green central indicator; independent public DMR, XLX and DCS Pi-Star host-file checks confirmed new IPv4. Consistent with automatic timeout recovery; exact elapsed time unconfirmed. Local hotspot refresh/openSPOT and audio tests pending. |
+
+**Current stopping point: Core staged manual installation and controlled restart/full reboot verification passed on XLX153, retaining the original registration key. Step 12 installer implementation and separate fresh-VM testing are next.** Central registration recovered later on 2026-12-29 after the `Wrong Hash` observation; the three published Pi-Star host files show the new address. Public HTTPS browser validation, local hotspot/openSPOT refresh, Module C acknowledgment, end-to-end audio tests, longer-term log review and release/security/license gates remain open.
 
 The summarized results omit instance identifiers, network addresses and other sensitive host information.
 
@@ -103,7 +105,8 @@ Read-only XLX839 checks on 2026-12-27 verified both services enabled and active,
 - [ ] Verify dashboard refresh behavior and public HTTPS from a remote client
 - [x] Issue trusted HTTPS certificate, test local dashboard over HTTPS, verify Certbot renewal schedule and dry run
 - [x] Update local CallingHome advertised URL to HTTPS and verify local HTTPS request
-- [ ] Evaluate redirects against monitors before changing HTTP behavior; verify central registration acceptance
+- [x] Verify central registration acceptance through operator-reported green status and independent published Pi-Star host files
+- [ ] Evaluate redirects against monitors before changing HTTP behavior
 - [ ] Confirm public DNS and appropriate CallingHome listing; no unintended address override
 - [ ] Test installer CallingHome identity prompt: new key, existing key recovery, preserve present key, malformed/mismatch rejection, defer choice, protected-file automation and no secret disclosure; verify actual API acceptance separately
 - [ ] Verify each enabled protocol using an actual remote link and bidirectional audio test
