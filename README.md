@@ -23,6 +23,10 @@ The original installer and templates remain unchanged on this branch. **Do not r
 - Step 8B.1: pinned XLXEcho built and installed; Module E service activation verified in Step 8B.2; end-to-end D-STAR recorded playback confirmed by operator on 2026-12-29. Echo will be enabled by default and configurable.
 - Echo playback initially deferred while directory records were stale; after public directory recovery and hotspot refresh, D-STAR Echo playback passed. Incoming remote XLX peer requests reached UDP 10002 and were denied by Gatekeeper as expected with the Echo-only interlink configuration. The operator-approved XLX839 Module F link was established after a live reload; Module E Echo stayed linked. The configured Module C peer did not acknowledge within the test window. Other protocol audio tests remain pending. Steps 11A and 11B: successful controlled restart and cold boot verification, including exclusive Echo E, automatic Module F link, unchanged protected registration key/configuration, swap, HTTPS, scheduled timers and no failed units. The manual core is verified; automated installer implementation and fresh-VM testing are next.
 
+## Step 12A — read-only preflight (2026-12-30)
+
+The first new code is a planning utility, not an installer. See [preflight and configuration review](docs/PREFLIGHT.md). Eight local unit tests passed; real clean-VM validation and the installation runner remain pending. The legacy script remains unchanged.
+
 ## Documentation
 
 | Document | Purpose |

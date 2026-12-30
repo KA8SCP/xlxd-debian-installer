@@ -36,7 +36,8 @@
 | 9C | Recheck central directory after key restoration and HTTPS advertisement | HTTP 200 with Wrong Hash confirmed on 2026-12-29; later green registry status reported and three public Pi-Star host files updated, consistent with timeout recovery |
 | 10 | Validate DNS, firewall, protocol links and two-way audio | Live interlink reload verified; authorized Module F peer connected; Module C peer awaiting acknowledgment; Echo retained on E and D-STAR playback verified by operator; other protocol audio pending |
 | 11 | Verify restart/reboot, persistence and log handling | Controlled restart and reboot passed; configuration and key unchanged, swap, permissions, services/timers, local HTTPS and E/F links verified; longer-term logging review pending |
-| 12 | Convert confirmed manual steps into an installer; test failure handling and reruns on a fresh VM | Pending |
+| 12A | Read-only preflight and configuration review | Implemented; eight local unit tests pass; clean-VM validation pending |
+| 12B–E | Convert confirmed manual steps into guarded installation stages; test failure handling and reruns on a fresh VM | Pending; see [preflight](PREFLIGHT.md) |
 | 13 | Review documentation, licensing, compatibility and release readiness | Pending |
 
 ## Workflow

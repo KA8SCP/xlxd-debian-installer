@@ -2,6 +2,10 @@
 
 ## Unreleased — development/xlxd-2.7-2.8
 
+### 2026-12-30
+
+- Step 12A: introduced a read-only clean-host guard and interactive configuration preview for Debian 13 x86-64; eight local unit tests, CLI help and non-root refusal passed. No apply mode, secret entry, production changes or release. Real fresh-VM preflight and subsequent installation phases pending.
+
 ### 2026-12-29
 
 - Identified recurring unauthorized Module A requests as consistent with stale retired XLX351 DNS and remote peer configuration after AWS static-IP reuse. Operator screenshot confirmed duplicate host address; Gatekeeper correctly denied misdirected requests. Added pre-reuse DNS and peer audit requirement; operator deleted obsolete DNS record and remote administrator confirmed duplicate DNS. No further rejected attempts in the supplied log for over four minutes after 19:19:55 EST; remote file removal not independently confirmed.
