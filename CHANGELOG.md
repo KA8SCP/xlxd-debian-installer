@@ -4,7 +4,7 @@
 
 ### 2026-12-29
 
-- Identified recurring unauthorized Module A requests as consistent with stale retired XLX351 DNS and remote peer configuration after AWS static-IP reuse. Operator screenshot confirmed duplicate host address; Gatekeeper correctly denied misdirected requests. Added pre-reuse DNS and peer audit requirement; cleanup not yet verified.
+- Identified recurring unauthorized Module A requests as consistent with stale retired XLX351 DNS and remote peer configuration after AWS static-IP reuse. Operator screenshot confirmed duplicate host address; Gatekeeper correctly denied misdirected requests. Added pre-reuse DNS and peer audit requirement; operator deleted obsolete DNS record and remote administrator confirmed duplicate DNS. No further rejected attempts in the supplied log for over four minutes after 19:19:55 EST; remote file removal not independently confirmed.
 
 - Step 10B / 8B.3 passed: operator explicitly confirmed successful D-STAR connection to XLX153E and recorded Echo playback. Alpine Pi-Star D-STAR JSON records updated; DMR files remained stale. The live DStarGateway process was supervised by pistar-mcp, not OpenRC; controlled hotspot reboot recommended, no reflector change required. Other modes and openSPOT remain untested.
 
